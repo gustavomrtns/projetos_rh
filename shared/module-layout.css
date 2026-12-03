@@ -50,6 +50,11 @@
   .erp-unified-tab,.planning-workspace .erp-unified-tab { min-height:46px; }
 }
 @media screen and (max-width:760px) {
+  .erp-unified-flow .grid2,.erp-unified-flow .grid3 { grid-template-columns:minmax(0,1fr); }
+  .erp-unified-flow .grid2>*,.erp-unified-flow .grid3>* { min-width:0; }
+  .erp-unified-flow .item-row { flex-wrap:wrap; }
+  .erp-unified-flow .item-actions { margin-left:auto; }
+  .erp-unified-flow .actions button { max-width:100%;white-space:normal; }
   .erp-unified-flow .mensuracao-wrap { grid-template-columns:minmax(0,1fr); }
   .erp-unified-flow .mensuracao-wrap>* { min-width:0; }
   .erp-unified-head,.planning-workspace .erp-unified-head { padding-top:16px;padding-bottom:12px; }
