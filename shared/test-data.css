@@ -1,0 +1,28 @@
+@media screen {
+  .gt-test-data{position:relative;font:500 12px/1.5 'Sora',system-ui,sans-serif;color:#36332f;max-width:100%;}
+  .gt-test-data>summary{display:flex;align-items:center;gap:8px;min-height:40px;padding:9px 12px;list-style:none;
+    border:1px solid #dedbd7;border-radius:9px;background:#fff;cursor:pointer;white-space:nowrap;}
+  .gt-test-data>summary::-webkit-details-marker{display:none}
+  .gt-test-data>summary::after{content:'+';font-size:17px;font-weight:400;line-height:1}
+  .gt-test-data[open]>summary::after{content:'−'}
+  .gt-test-data>summary:focus-visible{outline:2px solid #c71717;outline-offset:2px}
+  .gt-test-menu{position:absolute;right:0;top:calc(100% + 7px);z-index:110;width:274px;max-width:calc(100vw - 32px);
+    padding:7px;background:#fff;border:1px solid #e5e2de;border-radius:11px;box-shadow:0 12px 35px #23222021;}
+  .gt-test-menu button{display:block;width:100%;padding:11px 12px;min-height:44px;border:0;border-radius:7px;
+    background:transparent;color:#35322e;font:500 12px/1.5 'Sora',system-ui,sans-serif;text-align:left;white-space:normal;cursor:pointer;}
+  .gt-test-menu button:hover:not(:disabled){background:#f5f4f1;color:#b91919}
+  .gt-test-menu button:disabled{opacity:.45;cursor:default}
+  .gt-test-status{font:400 11px/1.6 'Sora',system-ui,sans-serif;color:#68615b;margin:4px 11px!important;white-space:normal;}
+  .gt-test-status:empty{display:none}
+  .gt-test-empty #app>:not(.gt-test-empty-state){display:none!important}
+  .gt-test-empty-state{max-width:760px;padding:28px!important;margin-top:0;}
+  .gt-test-empty-state h2{margin-bottom:10px;font-size:22px}
+  .gt-test-empty-state p{font-size:14px;line-height:1.7;margin:0 0 20px;color:#67615a;}
+  .gt-test-empty-state button{min-height:44px;max-width:100%;white-space:normal;}
+}
+@media screen and (max-width:760px){
+  .erp-unified-tools:has(.gt-test-data){flex-wrap:wrap;gap:8px;}
+  .gt-test-menu{right:auto;left:0}
+  .gt-test-empty-state{padding:20px!important;}
+}
+@media print{.gt-test-data,.gt-test-empty-state{display:none!important}}

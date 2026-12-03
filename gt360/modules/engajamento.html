@@ -303,13 +303,16 @@ h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
 <link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script defer src="../../shared/test-data.js?v=20261203-data"></script>
+<script defer src="../../shared/test-data-adapters.js?v=20261203-data"></script>
 <script src="../unified-flow.js?v=20261203" defer></script>
 <link rel="stylesheet" href="../share-modal.css">
 <script src="../qr-generator.js"></script>
 <script src="../share-modal.js"></script>
 <!-- Base fictícia compartilhada, em memória. -->
-<script src="../../shared/demo-core.js"></script>
+<script src="../../shared/demo-core.js?v=20261203-data"></script>
 <link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
+<link rel="stylesheet" href="../../shared/test-data.css?v=20261203-data">
 </head>
 <body data-unified-module="engajamento">
 
@@ -605,20 +608,20 @@ function carregarTudo(){
     const l=demoStore.getItem('peo_lembretes');
     const c=demoStore.getItem('peo_config');
     const versaoSalva=parseInt(demoStore.getItem('peo_seed_version')||'0',10);
-    if(b&&JSON.parse(b).length&&versaoSalva>=SEED_VERSION){
+    if(b&&versaoSalva>=SEED_VERSION){
       blocos=JSON.parse(b);perguntas=JSON.parse(p||'[]');
     }else{
-      seedDefaults();
+      blocos=[];perguntas=[];
       demoStore.setItem('peo_seed_version',String(SEED_VERSION));
     }
     pessoas=[];
-    if(r)respostas=JSON.parse(r);else respostas=criarRespostasFicticias();
+    if(r)respostas=JSON.parse(r);else respostas=[];
     if(l)lembretesLog=JSON.parse(l);
     if(c)config=JSON.parse(c); else config=configPadrao();
     if(!config.home)config.home=homePadrao();
     salvarTudo();
     renderHomePublic();
-  }catch(e){console.warn('Erro ao carregar',e);seedDefaults();config=configPadrao();}
+  }catch(e){console.warn('Erro ao carregar',e);blocos=[];perguntas=[];respostas=[];config=configPadrao();}
 }
 function configPadrao(){
   return{

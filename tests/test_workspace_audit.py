@@ -4,7 +4,7 @@ import unittest
 import test_portfolio as infrastructure
 
 ROOT = infrastructure.ROOT
-MODULES = (*infrastructure.MODULES, 'headcount', 'carreira')
+MODULES = (*infrastructure.MODULES, 'headcount', 'carreira', 'avaliacoes-comportamentais')
 
 
 class WorkspaceAuditTests(unittest.TestCase):
@@ -30,14 +30,17 @@ class WorkspaceAuditTests(unittest.TestCase):
                         self.assertEqual(frame.locator('html').get_attribute('data-module-ready'), 'true')
                         for toast in frame.locator('.toast:not(.show)').all():
                             self.assertFalse(toast.is_visible(), module)
-                        tabs = frame.locator('.erp-unified-tabs button')
+                        frame.locator('.gt-test-data summary').click()
+                        frame.locator('[data-test-action="insert"]').click()
+                        frame.locator('.gt-test-data summary').click()
+                        tabs = frame.locator('.erp-unified-tabs button,.erp-unified-tabs a')
                         for tab in range(tabs.count()):
                             tabs.nth(tab).click()
                             metrics = frame.locator('body').evaluate('''body => {
                               const doc=body.ownerDocument;
                               const visible=e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden';
                               const head=doc.querySelector('.erp-unified-head');
-                              const roots=[...doc.querySelectorAll('main.content>.container,main.content>.view>.container,main.content>.view>.view-inner,.admin-content>.page>.container,#view-painel>.container,.check-content>.page>.container,#app')].filter(visible);
+                              const roots=[...doc.querySelectorAll('main.content>.container,main.content>.view>.container,main.content>.view>.view-inner,.admin-content>.page>.container,#view-painel>.container,.check-content>.page>.container,#app,#assessment-content')].filter(visible);
                               return {overflow:doc.documentElement.scrollWidth>doc.documentElement.clientWidth,
                                 clipped:[...body.querySelectorAll('button,input,select,textarea')].filter(e=>{
                                   const r=e.getBoundingClientRect();

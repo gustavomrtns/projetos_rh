@@ -32,23 +32,6 @@
   if(!root.__portfolioDemoRoot){
     var state=Object.create(null);
     var history=Object.create(null);
-    var samples=people.map(function(p,i){return{
-      id:100+i,colaborador:p.nome,matricula:"DEMO-00"+(i+1),
-      setor:p.setor,cargo:p.cargo,contato:p.email,datainicio:p.admissao,
-      unidade:p.unidade,integracao:"Sim",condutor:"Equipe de Pessoas",
-      st_envio:"Enviado",st_assinatura:"Assinado",st_uniglobo:"Cadastrado",
-      st_cursos:i<3?"Realizados completamente":"Em andamento",
-      parecer_data:"",parecer_obs:"",salvo_em:"2026-09-01T10:00:00.000Z"
-    };});
-    var trainings=[
-      {id:9001,nome:"Integração e Cultura",modalidade:"Presencial",categoria:"Onboarding",inicio:"2026-09-08",termino:"2026-09-08",carga:"4",facilitador:"Equipe de Pessoas",publico:"Todas as unidades",participantes:"5",descricao:"Conhecer os processos e valores.",responsavel:people[2].nome,st_treinamento:"Concluído",st_comunicacao:"Enviado",st_material:"Pronto",st_certificado:"Emitido",st_avaliacao:"Avaliado",realizados:"5",conclusao_real:"2026-09-08",fluxo_obs:""},
-      {id:9002,nome:"Comunicação e Colaboração",modalidade:"Online — Síncrono",categoria:"Desenvolvimento",inicio:"2026-11-18",termino:"2026-11-18",carga:"2",facilitador:"Equipe de Projetos",publico:"Todas as unidades",participantes:"5",descricao:"Práticas de colaboração.",responsavel:people[4].nome,st_treinamento:"Planejado",st_comunicacao:"Enviado",st_material:"Pronto",st_certificado:"Não emitido",st_avaliacao:"Pendente",realizados:"",conclusao_real:"",fluxo_obs:""}
-    ];
-    state.onb_colaboradores=JSON.stringify(samples);
-    state.onb_termosMap=JSON.stringify({});
-    state.onb_condutor="Equipe de Pessoas";
-    state.trn_treinamentos=JSON.stringify(trainings);
-    state.trn_impactos="[]"; state.trn_questionarios="[]"; state.trn_inscricoes="[]";
     root.__portfolioDemoRoot={state:state,history:history};
   }
   var rootState=root.__portfolioDemoRoot.state;

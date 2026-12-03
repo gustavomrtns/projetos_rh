@@ -99,7 +99,7 @@
       events.push(event);render();$('form-message').textContent='Hipótese adicionada. Custos e reflexos recalculados.';
     });
     $('events').addEventListener('click',e=>{const button=e.target.closest('[data-remove]');if(button){events.splice(Number(button.dataset.remove),1);render();$('form-message').textContent='Hipótese removida. Projeção recalculada.';}});
-    function reset(){events=P.copy(P.lookup(d.cenarios,scenarioId).eventos);render();$('form-message').textContent='Cenário restaurado.';}
+    function reset(){events=GTTestData.tagged('headcount',P.lookup(d.cenarios,scenarioId).eventos);render();$('form-message').textContent='Cenário restaurado.';}
     $('scenario').addEventListener('change',()=>{scenarioId=$('scenario').value;reset();});$('reset').addEventListener('click',reset);
     ['unit','month'].forEach(id=>$(id).addEventListener('change',render));
     $('payroll-policy').addEventListener('submit',e=>{
@@ -112,10 +112,11 @@
     $('reset-policy').addEventListener('click',()=>{policy=P.copy(d.encargos_base||P.payrollDefaults);['cpp','rat','fap','thirdParty','fgts'].forEach(k=>$(k).value=policy[k]);$('include13').checked=policy.include13;$('includeVacation').checked=policy.includeVacation;render();$('policy-message').textContent='Parâmetros restaurados.';});
     $('export').addEventListener('click',()=>P.csvDownload('headcount-projecao-2027.csv',['Cenario','Unidade','Mes','Headcount','Remuneracao BRL','CPP BRL','RAT FAP BRL','Terceiros BRL','FGTS BRL','Provisao 13 BRL','Ferias brutas BRL','Terco ferias BRL','Compensacao ferias BRL','Encargos provisoes BRL','Beneficios brutos BRL','Participacao colaborador BRL','Beneficios liquidos BRL','Outras despesas BRL','Custo total BRL','Orcamento referencia BRL','Saldo BRL','CPP %','RAT %','FAP','Terceiros %','FGTS %','Inclui 13','Inclui ferias'],projection().map(p=>[P.lookup(d.cenarios,scenarioId).nome,$('unit').selectedOptions[0].textContent,p.month,p.headcount,...['remuneration','cpp','rat','thirdParty','fgts','thirteenth','vacation','vacationThird','vacationOffset','provisionCharges','grossBenefits','benefitDeduction','netBenefits','other'].map(k=>p.breakdown[k]),p.cost,p.budget,P.round(p.budget-p.cost),policy.cpp,policy.rat,policy.fap,policy.thirdParty,policy.fgts,policy.include13?'Sim':'Não',policy.includeVacation?'Sim':'Não'])));
     $('export-breakdown').addEventListener('click',()=>{const p=current();P.csvDownload('headcount-composicao-'+p.month+'.csv',['Mes','Unidade','Componente','Valor BRL'],[...components.map(([key,label,sign=1])=>[p.month,$('unit').selectedOptions[0].textContent,label,P.round(p.breakdown[key]*sign)]),[p.month,$('unit').selectedOptions[0].textContent,'Total',p.cost]]);});
-    const requested=new URLSearchParams(location.search).get('cenario');if(P.lookup(d.cenarios,requested)){scenarioId=requested;$('scenario').value=requested;events=P.copy(P.lookup(d.cenarios,requested).eventos);}
+    const requested=new URLSearchParams(location.search).get('cenario');if(P.lookup(d.cenarios,requested)){scenarioId=requested;$('scenario').value=requested;events=GTTestData.tagged('headcount',P.lookup(d.cenarios,requested).eventos);}
     syncForm();render();
     window.PlanningWorkspace.headcount();
     dashboard=window.PlanningDashboards.headcount(d,{getState:()=>({events,policy,unit:$('unit').value,month:$('month').value}),selectMonth:month=>{$('month').value=month;render();}});
+    GTTestData.planning('headcount',{insert:()=>{events=GTTestData.merge(events,GTTestData.tagged('headcount',P.lookup(d.cenarios,scenarioId).eventos));render();},remove:()=>{events=events.filter(e=>!e._gtTestData);render();}});
   }catch(error){container.setAttribute('aria-busy','false');container.innerHTML=`<div class="error-box" role="alert"><h2>Não foi possível abrir o simulador</h2><p>${E(error.message)}</p><button onclick="location.reload()">Tentar novamente</button></div>`;}
   window.GTModuleBoot?.ready();
 })();
