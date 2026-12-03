@@ -675,7 +675,7 @@ textarea:focus {
 <div class="modal-overlay" id="modalHistoricoAuditorias">
   <div class="modal modal-wide">
     <h2>Auditorias Anteriores</h2>
-    <p>Auditorias 5S arquivadas neste navegador — clique para reabrir, revisar ou reimprimir.</p>
+    <p>Auditorias 5S — reabra, revise ou reimprima os registros.</p>
     <div id="lista-auditorias"></div>
     <div class="modal-actions">
       <button class="btn-secondary" onclick="closeModal('modalHistoricoAuditorias')">Fechar</button>
@@ -1105,7 +1105,7 @@ function corConformidade(pct){
 function renderHistoricoAuditorias(){
   const lista = carregarAuditorias();
   const el = document.getElementById('lista-auditorias');
-  if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma auditoria arquivada ainda neste navegador.</div>'; return; }
+  if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma auditoria registrada.</div>'; return; }
   el.innerHTML = lista.map((r,i) => `
     <div class="hist-row" onclick="reabrirAuditoria(${i})">
       <div><div class="hist-name">${esc(r.area||'Área não informada')}</div><div class="hist-meta">${esc(r.resp||'—')} · ${esc(r.turno||'—')} · ${esc(r.data||'')}</div></div>
