@@ -114,3 +114,59 @@
   .module-status button{border:1px solid #e1ddd9;background:#fff;padding:10px 16px;
     border-radius:8px;font:600 13px 'Sora',system-ui,sans-serif;cursor:pointer}
 }
+
+/* Navigation rail and overlay panel share one fixed content offset. */
+@media screen and (min-width:781px){
+  .workspace-body{position:relative;padding-left:72px}
+  .workspace-body:has(.sidebar.is-pinned){padding-left:286px}
+  .sidebar,.sidebar.collapsed{position:absolute;inset:0 auto 0 0;z-index:65;
+    width:72px;padding:16px 10px 12px;overflow:hidden;gap:6px;background:#fff;
+    transition:width .18s ease,box-shadow .18s ease;}
+  .sidebar:hover,.sidebar:has(:focus-visible),.sidebar.is-pinned{width:286px;
+    box-shadow:12px 0 30px rgba(25,24,22,.1)}
+  .sidebar>.sidebar-label{height:30px;flex-shrink:0;margin:0;padding:5px 14px;
+    overflow:hidden;white-space:nowrap;opacity:0;visibility:hidden}
+  #sidebar-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;
+    overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent}
+  #sidebar-nav::-webkit-scrollbar{width:5px}
+  #sidebar-nav::-webkit-scrollbar-thumb{background:transparent;border-radius:5px}
+  .sidebar:hover #sidebar-nav,.sidebar:has(:focus-visible) #sidebar-nav,
+  .sidebar.is-pinned #sidebar-nav{scrollbar-color:#c4c0bc transparent}
+  .sidebar:hover #sidebar-nav::-webkit-scrollbar-thumb,
+  .sidebar:has(:focus-visible) #sidebar-nav::-webkit-scrollbar-thumb,
+  .sidebar.is-pinned #sidebar-nav::-webkit-scrollbar-thumb{background:#c4c0bc}
+  #sidebar-nav>.sidebar-label{height:35px;display:flex;align-items:end;padding:6px 12px;
+    margin:8px 0 4px;white-space:normal;overflow:hidden;font-size:10px;line-height:1.35;
+    opacity:0;visibility:hidden}
+  .sidebar .sidebar-sep{margin:10px 9px}
+  .sidebar .side-item,.sidebar.collapsed .side-item{width:100%;min-height:46px;padding:11px 12px;
+    gap:13px;justify-content:flex-start;white-space:nowrap;border:0;border-radius:10px;
+    font-size:12px;line-height:1.4;position:relative;}
+  .sidebar .side-item .label,.sidebar .side-toggle .label{display:block;opacity:0;
+    visibility:hidden;overflow:hidden;white-space:nowrap;transition:opacity .12s ease;}
+  .sidebar:hover .label,.sidebar:has(:focus-visible) .label,.sidebar.is-pinned .label,
+  .sidebar:hover .sidebar-label,.sidebar:has(:focus-visible) .sidebar-label,
+  .sidebar.is-pinned .sidebar-label{opacity:1!important;visibility:visible!important}
+  .sidebar .side-item.active{background:#f9eded;color:#b91919;box-shadow:inset 3px 0 #c71717}
+  .sidebar .side-item:hover{background:#f5f5f3;color:#242321}
+  .sidebar .side-item.active:hover{background:#f8e6e6;color:#b91919}
+  .sidebar .side-toggle{display:flex;min-height:46px;gap:13px;padding:10px 12px;
+    align-items:center;justify-content:flex-start;text-transform:none;letter-spacing:0;
+    font-size:12px;font-weight:600;flex-shrink:0;border-top:1px solid #eeece9;border-radius:0;}
+  .sidebar .side-toggle[aria-pressed="true"]{color:#c71717}
+  .sidebar .side-toggle .chevron{display:none}
+}
+@media screen {
+  .side-icon{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px}
+  .side-icon svg{width:21px;height:21px;display:block}
+  .side-item:focus-visible,.side-toggle:focus-visible{outline:2px solid #c71717;outline-offset:-2px}
+}
+@media screen and (max-width:780px){
+  #sidebar-nav{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+    scrollbar-color:#c4c0bc transparent}
+  .sidebar,.sidebar.collapsed{overflow:hidden!important}
+  .sidebar>.sidebar-label{flex-shrink:0}
+  .sidebar .side-item .label{white-space:normal}
+  .sidebar .side-item{gap:12px}
+  .sidebar .erp-menu-head{flex-shrink:0}
+}

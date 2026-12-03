@@ -10,6 +10,11 @@ class PlanningBrowserTests(unittest.TestCase):
     tearDownClass = classmethod(infrastructure.BrowserSmokeTests.tearDownClass.__func__)
     _new_page = infrastructure.BrowserSmokeTests._new_page
 
+    def _populate(self, surface):
+        surface.locator('.gt-test-data summary').click()
+        surface.locator('[data-test-action="insert"]').click()
+        surface.locator('.gt-test-data summary').click()
+
     def _screen(self, surface, label):
         surface.get_by_role('tab', name=label, exact=True).click()
         self.assertEqual(surface.locator('.process-view:not([hidden])').count(), 1)
@@ -24,6 +29,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     page.on('pageerror', lambda e: errors.append(str(e)))
                     page.goto(self.base + '/headcount/')
                     page.locator('#process-shell').wait_for()
+                    self._populate(page)
                     self.assertEqual(page.get_by_role('tab').count(), 6)
                     self.assertTrue(page.locator('#metrics').is_visible())
                     self.assertFalse(page.locator('#movement').is_visible())
@@ -74,6 +80,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     self.assertEqual(page.evaluate('localStorage.length'), 0)
                     page.reload()
                     page.locator('#process-shell').wait_for()
+                    self._populate(page)
                     self.assertEqual(page.get_by_role('tab', name='Projeção anual').get_attribute('aria-selected'), 'true')
                     self.assertEqual(page.locator('#events [data-remove]').count(), 0)
                     self.assertFalse(errors, errors)
@@ -90,6 +97,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     page.on('pageerror', lambda e: errors.append(str(e)))
                     page.goto(self.base + '/carreira/')
                     page.locator('#process-shell').wait_for()
+                    self._populate(page)
                     self.assertEqual(page.get_by_role('tab').count(), 6)
                     self.assertFalse(page.locator('#person').is_visible())
                     self._screen(page, 'Estrutura de cargos')
@@ -125,6 +133,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     self.assertFalse(page.locator('#nomination').is_visible())
                     page.reload()
                     page.locator('#process-shell').wait_for()
+                    self._populate(page)
                     self.assertEqual(page.locator('#nominations .path').count(), 1)
                     self.assertEqual(page.evaluate('localStorage.length'), 0)
                     self.assertFalse(errors, errors)
@@ -144,6 +153,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     page.goto(self.base + '/gt360/?modulo=headcount&tela=movimentacoes')
                     frame = page.frame_locator('#frame-headcount')
                     frame.locator('#process-shell').wait_for()
+                    self._populate(frame)
                     self.assertEqual(frame.get_by_role('tab', name='Movimentações').get_attribute('aria-selected'), 'true')
                     frame.locator('#salary').fill('5100')
                     if device == 'mobile':
@@ -151,6 +161,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     page.locator('#side-carreira').click()
                     career = page.frame_locator('#frame-carreira')
                     career.locator('#process-shell').wait_for()
+                    self._populate(career)
                     self.assertFalse(career.locator('body > header').is_visible())
                     self._screen(career, 'Acomodação salarial')
                     career.get_by_role('link', name='Explorar cenário de custos', exact=True).click()
@@ -163,7 +174,7 @@ class PlanningBrowserTests(unittest.TestCase):
                     if device == 'mobile':
                         page.locator('#erp-menu-trigger').click()
                     page.locator('#side-home').click()
-                    self.assertEqual(page.locator('#home-grid .home-card').count(), 11)
+                    self.assertEqual(page.locator('#home-grid .home-card').count(), 12)
                     if device == 'mobile':
                         page.locator('#erp-menu-trigger').click()
                     page.locator('#side-headcount').click()
@@ -177,6 +188,7 @@ class PlanningBrowserTests(unittest.TestCase):
         try:
             page.goto(self.base + '/carreira/#estrutura')
             page.locator('#process-shell').wait_for()
+            self._populate(page)
             tab = page.get_by_role('tab', name='Estrutura de cargos', exact=True)
             self.assertEqual(tab.get_attribute('aria-selected'), 'true')
             tab.focus()
@@ -198,7 +210,8 @@ class PlanningBrowserTests(unittest.TestCase):
                     errors = []
                     page.on('pageerror', lambda e: errors.append(str(e)))
                     page.goto(self.base + '/headcount/?tela=visao-geral')
-                    page.locator('#headcount-dashboard').wait_for()
+                    page.locator('#headcount-dashboard').wait_for(state='attached')
+                    self._populate(page)
                     self.assertEqual(page.get_by_role('tab', name='Dashboard', exact=True).get_attribute('aria-selected'), 'true')
                     self.assertEqual(page.locator('#budget-outlook').get_attribute('data-first-over'), '')
                     page.select_option('#scenario', 'CEN_EXP')
@@ -213,7 +226,8 @@ class PlanningBrowserTests(unittest.TestCase):
                     self._screen(page, 'Dashboard')
                     self.assertEqual(page.input_value('#month'), '2027-04')
                     page.goto(self.base + '/carreira/?tela=dashboard')
-                    page.locator('#career-dashboard').wait_for()
+                    page.locator('#career-dashboard').wait_for(state='attached')
+                    self._populate(page)
                     self.assertEqual(page.locator('.salary-band-row').count(), 5)
                     self.assertIn('1/1', page.locator('#career-metrics').inner_text())
                     page.locator('.salary-band-row[data-dashboard-person="D003"]').click()

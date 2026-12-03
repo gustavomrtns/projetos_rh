@@ -1,0 +1,452 @@
+{
+ "code": "sabotadores",
+ "version": "1.0.0",
+ "name": "Mapa de Sabotadores",
+ "shortName": "Sabotadores",
+ "status": "active",
+ "source": {
+  "description": "Instrumento próprio da Gestão de Talentos, desenvolvido para este sistema: 40 afirmações de autopercepção sobre 8 padrões que podem atrapalhar o desempenho e o bem-estar no trabalho (5 afirmações por padrão), respondidas em escala de 1 a 5. Complementa o inventário DISC."
+ },
+ "contentLabels": {
+  "isPerson": "Como se manifesta",
+  "strengths": "O que esse padrão protege",
+  "weaknesses": "Custo no trabalho",
+  "idealPlacement": "Estratégias de manejo"
+ },
+ "itemKind": "statement",
+ "scale": {
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "min": 1,
+  "max": 5,
+  "labels": {
+   "1": "Discordo totalmente",
+   "2": "Discordo",
+   "3": "Nem concordo nem discordo",
+   "4": "Concordo",
+   "5": "Concordo totalmente"
+  },
+  "note": "Escala de concordância de 1 a 5."
+ },
+ "scoring": {
+  "method": "mean",
+  "decimals": 1,
+  "threshold": 3.5,
+  "intensityLabels": {
+   "high": "Frequente",
+   "low": "Pouco frequente"
+  },
+  "note": "Média das 5 respostas de cada padrão. Pontuação maior ou igual a 3,5: padrão frequente; menor que 3,5: pouco frequente."
+ },
+ "factors": [
+  {
+   "code": "PER",
+   "name": "Perfeccionismo",
+   "letter": "P"
+  },
+  {
+   "code": "AUT",
+   "name": "Autocrítica",
+   "letter": "A"
+  },
+  {
+   "code": "EVI",
+   "name": "Evitação de conflitos",
+   "letter": "E"
+  },
+  {
+   "code": "REC",
+   "name": "Busca de reconhecimento",
+   "letter": "R"
+  },
+  {
+   "code": "CON",
+   "name": "Controle",
+   "letter": "C"
+  },
+  {
+   "code": "ADI",
+   "name": "Adiamento",
+   "letter": "D"
+  },
+  {
+   "code": "OCU",
+   "name": "Ocupação excessiva",
+   "letter": "O"
+  },
+  {
+   "code": "ISO",
+   "name": "Isolamento",
+   "letter": "I"
+  }
+ ],
+ "content": {
+  "PER": {
+   "general": "O perfeccionismo aparece quando o padrão de qualidade se torna tão alto que passa a atrapalhar o andamento do trabalho. A busca por excelência é um recurso valioso, mas, em excesso, gera retrabalho, atrasos e dificuldade de dar o trabalho por concluído.",
+   "orientedTo": "entregar com o mais alto padrão possível",
+   "tendencies": "revisar muitas vezes, detalhar demais, adiar a entrega",
+   "fear": "errar, ser avaliado como insuficiente",
+   "shows": "atenção aos detalhes e exigência elevada",
+   "limitations": "retrabalho, atraso e dificuldade em concluir",
+   "high": {
+    "isPerson": "Pessoa que revisa e refina repetidamente, tem dificuldade em considerar algo concluído e se incomoda com falhas pequenas.",
+    "strengths": "Entregas de alta qualidade, atenção aos detalhes, compromisso com padrões elevados.",
+    "weaknesses": "Atrasos, retrabalho, sobrecarga e dificuldade em delegar ou aceitar o bom o suficiente.",
+    "idealPlacement": "Definir critérios de pronto antes de começar, estabelecer limites de revisão (por exemplo, duas rodadas) e separar o que exige excelência do que exige agilidade."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma calibrar o esforço à importância da tarefa e aceita entregas boas sem exigir perfeição.",
+    "strengths": "Equilíbrio entre qualidade e prazo, facilidade em concluir e seguir adiante.",
+    "weaknesses": "Em tarefas críticas, vale reforçar a revisão para não deixar passar falhas relevantes.",
+    "idealPlacement": "Manter listas de verificação nas atividades em que o erro tem custo alto."
+   }
+  },
+  "AUT": {
+   "general": "A autocrítica excessiva é a tendência de se cobrar com dureza, especialmente diante de erros. A capacidade de reconhecer falhas é saudável e necessária, mas, quando vira desvalorização constante, drena energia, confiança e iniciativa.",
+   "orientedTo": "identificar o que deu errado em si mesmo",
+   "tendencies": "se comparar com os outros, minimizar acertos, remoer erros",
+   "fear": "ser visto como incapaz, repetir falhas",
+   "shows": "humildade, senso de responsabilidade e disposição para melhorar",
+   "limitations": "queda de confiança, hesitação e menos iniciativa",
+   "high": {
+    "isPerson": "Pessoa que se cobra com rigor, tende a minimizar acertos e a revisitar mentalmente os próprios erros.",
+    "strengths": "Responsabilidade, abertura para corrigir falhas, vontade de evoluir.",
+    "weaknesses": "Insegurança, dificuldade em aceitar elogios, menor disposição para assumir desafios visíveis.",
+    "idealPlacement": "Registrar conquistas, receber feedback equilibrado (acertos e pontos de melhoria) e tratar o erro como informação para aprender, e não como veredito sobre si."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma lidar com os erros de forma equilibrada e reconhece os próprios acertos.",
+    "strengths": "Confiança saudável, recuperação rápida após falhas, disposição para assumir desafios.",
+    "weaknesses": "Pode ser necessário buscar feedback ativo para não deixar de enxergar pontos de melhoria.",
+    "idealPlacement": "Pedir retornos regulares de colegas e gestores para manter a calibragem."
+   }
+  },
+  "EVI": {
+   "general": "A evitação de conflitos é a tendência de fugir de discordâncias, conversas difíceis e posicionamentos que possam gerar desconforto. Preservar a harmonia é uma qualidade, mas, quando impede que opiniões e limites sejam expressos, problemas se acumulam e o trabalho perde transparência.",
+   "orientedTo": "manter a harmonia e evitar desgaste",
+   "tendencies": "concordar para evitar embate, adiar conversas difíceis, aceitar demandas demais",
+   "fear": "ser rejeitado, gerar atrito, desagradar",
+   "shows": "cordialidade e cuidado com o clima da equipe",
+   "limitations": "omissão de opiniões, sobrecarga e problemas não tratados a tempo",
+   "high": {
+    "isPerson": "Pessoa que evita embates, concorda por conveniência e tem dificuldade em dizer não ou apontar divergências.",
+    "strengths": "Diplomacia, escuta, preservação do clima de equipe.",
+    "weaknesses": "Sobrecarga por aceitar demais, ideias não compartilhadas e questões que crescem por não serem tratadas.",
+    "idealPlacement": "Treinar comunicação assertiva, combinar pontos de checagem de carga de trabalho e preparar roteiros curtos para conversas difíceis."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma expor discordâncias e limites com naturalidade.",
+    "strengths": "Clareza, transparência, facilidade em tratar problemas cedo.",
+    "weaknesses": "Atenção ao tom, para que a franqueza seja recebida como colaboração.",
+    "idealPlacement": "Cuidar da forma, destacando o objetivo comum ao discordar."
+   }
+  },
+  "REC": {
+   "general": "A busca de reconhecimento é a tendência de orientar decisões e esforço pela aprovação alheia. Valorizar o retorno dos outros é natural, mas, em excesso, a motivação passa a depender de elogios e as escolhas deixam de seguir critérios próprios.",
+   "orientedTo": "ser visto e aprovado",
+   "tendencies": "buscar validação, ajustar-se ao que os outros esperam, priorizar o que é visível",
+   "fear": "ser ignorado ou desaprovado",
+   "shows": "sensibilidade às pessoas e disposição para agradar",
+   "limitations": "dependência de elogios e decisões guiadas pela imagem",
+   "high": {
+    "isPerson": "Pessoa cuja motivação e decisões são fortemente influenciadas pela aprovação e pelo retorno de outras pessoas.",
+    "strengths": "Atenção às pessoas, empenho visível, sensibilidade ao contexto social.",
+    "weaknesses": "Desmotivação quando não há retorno, escolhas pela visibilidade e dificuldade em sustentar posições impopulares.",
+    "idealPlacement": "Definir critérios próprios de sucesso, valorizar entregas pelo impacto e combinar momentos regulares de feedback para reduzir a ansiedade por retorno."
+   },
+   "low": {
+    "isPerson": "Pessoa que mantém a motivação mesmo sem retorno imediato e decide com base em critérios próprios.",
+    "strengths": "Autonomia, constância, independência de opinião.",
+    "weaknesses": "Pode deixar de comunicar suas entregas, o que reduz a visibilidade do trabalho.",
+    "idealPlacement": "Compartilhar resultados de forma objetiva para manter a equipe informada."
+   }
+  },
+  "CON": {
+   "general": "O controle excessivo é a tendência de acompanhar de perto, assumir para si e corrigir o que os outros fazem. Cuidado com a qualidade é um recurso, mas, em excesso, limita a delegação, sobrecarrega a pessoa e reduz a autonomia da equipe.",
+   "orientedTo": "garantir que tudo saia como o esperado",
+   "tendencies": "acompanhar cada etapa, centralizar tarefas, corrigir os outros",
+   "fear": "perder o controle do resultado, surpresas",
+   "shows": "responsabilidade e zelo pelo resultado",
+   "limitations": "dificuldade em delegar e confiar, e sobrecarga própria",
+   "high": {
+    "isPerson": "Pessoa que centraliza tarefas, acompanha cada detalhe e tem dificuldade em aceitar formas diferentes de fazer.",
+    "strengths": "Responsabilidade, previsibilidade, cuidado com o resultado final.",
+    "weaknesses": "Sobrecarga, microgestão, desmotivação de quem trabalha com ela e dificuldade em lidar com mudanças.",
+    "idealPlacement": "Delegar com combinados claros de resultado (e não de método), definir pontos de checagem e aceitar variações no caminho desde que a meta seja atendida."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma delegar e confiar na forma como os outros conduzem o trabalho.",
+    "strengths": "Autonomia compartilhada, confiança, facilidade em trabalhar com mudanças.",
+    "weaknesses": "Em tarefas críticas, vale manter acompanhamento próximo para não perder o controle do risco.",
+    "idealPlacement": "Estabelecer indicadores simples de acompanhamento sem interferir no método."
+   }
+  },
+  "ADI": {
+   "general": "O adiamento é a tendência de postergar o início ou a conclusão de tarefas, geralmente as mais difíceis ou incertas. Pode funcionar como alívio imediato, mas acumula pressão, reduz a qualidade e gera estresse perto dos prazos.",
+   "orientedTo": "aliviar o desconforto do momento",
+   "tendencies": "deixar para a última hora, começar muitos projetos, esperar vontade ou inspiração",
+   "fear": "fracassar, não ter condições de fazer bem",
+   "shows": "capacidade de produzir sob pressão",
+   "limitations": "atrasos, queda de qualidade e estresse perto dos prazos",
+   "high": {
+    "isPerson": "Pessoa que posterga tarefas difíceis, concentra o esforço perto dos prazos e demora a concluir o que começa.",
+    "strengths": "Agilidade sob pressão, flexibilidade, criatividade de última hora.",
+    "weaknesses": "Atrasos, entregas apressadas, estresse e perda de confiança da equipe quanto aos prazos.",
+    "idealPlacement": "Dividir tarefas em etapas pequenas, definir prazos intermediários, começar pelos cinco primeiros minutos e combinar acompanhamentos curtos."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma iniciar e concluir as tarefas com antecedência.",
+    "strengths": "Planejamento, constância, previsibilidade nas entregas.",
+    "weaknesses": "Pode ser necessário ajustar o ritmo quando as prioridades mudam em cima da hora.",
+    "idealPlacement": "Reservar folga na agenda para demandas urgentes."
+   }
+  },
+  "OCU": {
+   "general": "A ocupação excessiva é a tendência de manter-se sempre ocupado, aceitar mais do que cabe na agenda e associar valor pessoal à produtividade. Dedicação é uma qualidade, mas, em excesso, compromete o foco, o descanso e a qualidade do que é entregue.",
+   "orientedTo": "estar produtivo e disponível o tempo todo",
+   "tendencies": "assumir demandas demais, ter dificuldade em descansar, confundir atividade com resultado",
+   "fear": "ficar para trás, ser considerado improdutivo",
+   "shows": "energia, disposição e entrega de volume",
+   "limitations": "cansaço, dispersão e prioridades confundidas",
+   "high": {
+    "isPerson": "Pessoa que mantém a agenda sempre cheia, tem dificuldade em desacelerar e se sente culpada ao descansar.",
+    "strengths": "Energia, disponibilidade, capacidade de entrega em volume.",
+    "weaknesses": "Cansaço, dispersão, qualidade irregular e dificuldade em separar urgente de importante.",
+    "idealPlacement": "Priorizar por impacto, combinar limites de carga com a liderança, proteger pausas e horários de descanso e planejar o que será deixado de fora."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma equilibrar carga de trabalho e descanso e escolher o que priorizar.",
+    "strengths": "Foco, equilíbrio, sustentabilidade do ritmo.",
+    "weaknesses": "Em períodos de pico, vale acompanhar a carga para não ser surpreendido por excesso de demandas.",
+    "idealPlacement": "Comunicar cedo quando a capacidade estiver no limite."
+   }
+  },
+  "ISO": {
+   "general": "O isolamento é a tendência de resolver tudo sozinho, evitar pedir ajuda e compartilhar pouco com o grupo. Autonomia é um recurso, mas, em excesso, a pessoa perde apoio, o time perde suas ideias e problemas permanecem escondidos.",
+   "orientedTo": "preservar a autonomia e evitar exposição",
+   "tendencies": "resolver sozinho, guardar dúvidas e ideias, manter distância dos colegas",
+   "fear": "parecer incapaz, depender dos outros, ser julgado",
+   "shows": "independência e capacidade de trabalhar por conta própria",
+   "limitations": "pouco apoio, ideias não compartilhadas e retrabalho",
+   "high": {
+    "isPerson": "Pessoa que prefere trabalhar por conta própria, evita pedir ajuda e compartilha pouco suas ideias e dificuldades.",
+    "strengths": "Autonomia, concentração, capacidade de trabalhar de forma independente.",
+    "weaknesses": "Pouco apoio da equipe, atrasos por não pedir ajuda e baixa visibilidade das próprias contribuições.",
+    "idealPlacement": "Combinar momentos regulares de alinhamento, pedir ajuda cedo em tarefas novas e compartilhar rascunhos antes da versão final."
+   },
+   "low": {
+    "isPerson": "Pessoa que costuma buscar apoio e compartilhar ideias e dúvidas com a equipe.",
+    "strengths": "Colaboração, trocas frequentes, ajuda mútua.",
+    "weaknesses": "Pode ser útil reservar momentos de trabalho individual para manter o foco.",
+    "idealPlacement": "Equilibrar tempo de colaboração e tempo de concentração."
+   }
+  }
+ },
+ "items": [
+  {
+   "code": "PER1",
+   "factor": "PER",
+   "prompt": "Só entrego um trabalho quando ele está impecável, mesmo que isso custe o prazo."
+  },
+  {
+   "code": "AUT1",
+   "factor": "AUT",
+   "prompt": "Quando erro, passo muito tempo me cobrando e repetindo o erro mentalmente."
+  },
+  {
+   "code": "EVI1",
+   "factor": "EVI",
+   "prompt": "Concordo com uma opinião mesmo quando penso diferente, para evitar discussão."
+  },
+  {
+   "code": "REC1",
+   "factor": "REC",
+   "prompt": "Meu ânimo no trabalho depende muito de receber elogios ou feedback positivo."
+  },
+  {
+   "code": "CON1",
+   "factor": "CON",
+   "prompt": "Prefiro assumir a tarefa a delegá-la e correr o risco de não sair como espero."
+  },
+  {
+   "code": "ADI1",
+   "factor": "ADI",
+   "prompt": "Deixo tarefas importantes para a última hora, mesmo sabendo do prazo."
+  },
+  {
+   "code": "OCU1",
+   "factor": "OCU",
+   "prompt": "Sinto culpa quando estou sem fazer nada produtivo."
+  },
+  {
+   "code": "ISO1",
+   "factor": "ISO",
+   "prompt": "Prefiro resolver problemas por conta própria a pedir ajuda."
+  },
+  {
+   "code": "AUT2",
+   "factor": "AUT",
+   "prompt": "Costumo me comparar com colegas e concluir que estou atrás."
+  },
+  {
+   "code": "EVI2",
+   "factor": "EVI",
+   "prompt": "Adio conversas difíceis com colegas ou gestores o máximo que posso."
+  },
+  {
+   "code": "REC2",
+   "factor": "REC",
+   "prompt": "Penso demais no que os outros vão achar das minhas decisões antes de agir."
+  },
+  {
+   "code": "CON2",
+   "factor": "CON",
+   "prompt": "Fico inquieto quando não acompanho cada etapa de um trabalho."
+  },
+  {
+   "code": "ADI2",
+   "factor": "ADI",
+   "prompt": "Encontro atividades menos importantes para fazer quando preciso começar algo difícil."
+  },
+  {
+   "code": "OCU2",
+   "factor": "OCU",
+   "prompt": "Aceito mais tarefas do que consigo cumprir com tranquilidade."
+  },
+  {
+   "code": "ISO2",
+   "factor": "ISO",
+   "prompt": "Evito compartilhar dúvidas ou dificuldades com a equipe."
+  },
+  {
+   "code": "PER2",
+   "factor": "PER",
+   "prompt": "Releio e refaço minhas entregas várias vezes antes de mostrá-las a alguém."
+  },
+  {
+   "code": "EVI3",
+   "factor": "EVI",
+   "prompt": "Tenho dificuldade em dizer não a pedidos, mesmo quando estou com a agenda cheia."
+  },
+  {
+   "code": "REC3",
+   "factor": "REC",
+   "prompt": "Me sinto desconfortável quando meu esforço passa despercebido."
+  },
+  {
+   "code": "CON3",
+   "factor": "CON",
+   "prompt": "Tenho dificuldade em aceitar que outras pessoas façam de outro jeito."
+  },
+  {
+   "code": "ADI3",
+   "factor": "ADI",
+   "prompt": "Começo vários projetos e demoro a concluí-los."
+  },
+  {
+   "code": "OCU3",
+   "factor": "OCU",
+   "prompt": "Tenho dificuldade em desacelerar, mesmo quando poderia."
+  },
+  {
+   "code": "ISO3",
+   "factor": "ISO",
+   "prompt": "Em reuniões, guardo minhas ideias para mim."
+  },
+  {
+   "code": "PER3",
+   "factor": "PER",
+   "prompt": "Um pequeno erro me incomoda mais do que o resultado geral positivo."
+  },
+  {
+   "code": "AUT3",
+   "factor": "AUT",
+   "prompt": "Tenho dificuldade em aceitar elogios porque acho que não os mereço."
+  },
+  {
+   "code": "REC4",
+   "factor": "REC",
+   "prompt": "Escolho tarefas pensando mais em quem vai vê-las do que em sua importância."
+  },
+  {
+   "code": "CON4",
+   "factor": "CON",
+   "prompt": "Corrijo o trabalho dos outros sem que me peçam."
+  },
+  {
+   "code": "ADI4",
+   "factor": "ADI",
+   "prompt": "Espero ter vontade de começar, e isso muitas vezes atrasa a entrega."
+  },
+  {
+   "code": "OCU4",
+   "factor": "OCU",
+   "prompt": "Me preocupo mais em fazer muita coisa do que em escolher o que realmente importa."
+  },
+  {
+   "code": "ISO4",
+   "factor": "ISO",
+   "prompt": "Tenho dificuldade em criar proximidade com colegas no ambiente de trabalho."
+  },
+  {
+   "code": "PER4",
+   "factor": "PER",
+   "prompt": "Tenho dificuldade em considerar uma tarefa boa o suficiente."
+  },
+  {
+   "code": "AUT4",
+   "factor": "AUT",
+   "prompt": "Falo comigo de um jeito mais duro do que falaria com um colega."
+  },
+  {
+   "code": "EVI4",
+   "factor": "EVI",
+   "prompt": "Prefiro engolir um incômodo a expor meu ponto de vista."
+  },
+  {
+   "code": "CON5",
+   "factor": "CON",
+   "prompt": "Me incomodo quando mudanças acontecem sem que eu tenha sido consultado."
+  },
+  {
+   "code": "ADI5",
+   "factor": "ADI",
+   "prompt": "Prometo que vou começar amanhã e repito isso por dias."
+  },
+  {
+   "code": "OCU5",
+   "factor": "OCU",
+   "prompt": "Levo trabalho para o meu descanso e para o tempo com a família."
+  },
+  {
+   "code": "ISO5",
+   "factor": "ISO",
+   "prompt": "Me sinto mais seguro trabalhando sozinho do que em grupo."
+  },
+  {
+   "code": "PER5",
+   "factor": "PER",
+   "prompt": "Deixo de começar algo quando não tenho certeza de que farei da forma ideal."
+  },
+  {
+   "code": "AUT5",
+   "factor": "AUT",
+   "prompt": "Atribuo meus acertos à sorte ou à ajuda dos outros e meus erros a mim."
+  },
+  {
+   "code": "EVI5",
+   "factor": "EVI",
+   "prompt": "Me afasto quando o clima da equipe fica tenso."
+  },
+  {
+   "code": "REC5",
+   "factor": "REC",
+   "prompt": "Mudo minha forma de me apresentar conforme a pessoa com quem estou, para ser bem aceito."
+  }
+ ]
+}

@@ -8,7 +8,7 @@
 
 A rotina de RH envolve integração, avaliações, escuta, desenvolvimento e acompanhamento de processos. Informações e controles dispersos dificultam a visão da jornada e a organização das demandas.
 
-O GT360° nasceu dessas necessidades e evoluiu como um ambiente de Gestão de Pessoas. **O sistema e os módulos internos foram desenvolvidos e implantados em parceria entre RH e Tecnologia.** A versão deste repositório adapta esse trabalho para apresentação pública, com onze aplicações navegáveis e dados fictícios.
+O GT360° nasceu dessas necessidades e evoluiu como um ambiente de Gestão de Pessoas. **O sistema e os módulos internos foram desenvolvidos e implantados em parceria entre RH e Tecnologia.** A versão deste repositório adapta esse trabalho para apresentação pública, com doze aplicações navegáveis e dados fictícios.
 
 ## Minha participação e construção conjunta
 
@@ -27,9 +27,9 @@ O desenvolvimento técnico é apresentado como **trabalho conjunto com Tecnologi
 - Fluxos para integração e acompanhamento da jornada do colaborador.
 - Pesquisa de engajamento e organização da leitura de resultados.
 - Gestão de treinamentos e acompanhamento de processos.
-- Navegação que reúne onze aplicações em um único ambiente público.
+- Navegação que reúne doze aplicações em um único ambiente público.
 
-A [apresentação do projeto](https://gustavomrtns.github.io/projetos_rh/#gt360-projeto) contextualiza minha participação e oferece acesso direto às onze aplicações.
+A [apresentação do projeto](https://gustavomrtns.github.io/projetos_rh/#gt360-projeto) contextualiza minha participação e oferece acesso direto às doze aplicações.
 
 ## Módulos
 
@@ -76,7 +76,7 @@ Uma eventual evolução desta demonstração para um novo ambiente multiusuário
 
 ## Aplicações conectadas de planejamento
 
-O grupo **Planejamento de Pessoas** reúne [Quadro e custos](./?modulo=headcount) e [Cargos e carreira](./?modulo=carreira), carregados em iframes persistentes como os demais módulos. O workspace agora possui onze módulos. As versões diretas continuam disponíveis e usam a mesma navegação por ações. As novas áreas não alteram os cadastros anteriores nem sincronizam dados entre abas independentes.
+O grupo **Planejamento de Pessoas** reúne [Quadro e custos](./?modulo=headcount) e [Cargos e carreira](./?modulo=carreira), carregados em iframes persistentes como os demais módulos. O workspace agora possui doze módulos. As versões diretas continuam disponíveis e usam a mesma navegação por ações. As novas áreas não alteram os cadastros anteriores nem sincronizam dados entre abas independentes.
 
 ### Áreas de trabalho de planejamento
 
@@ -86,3 +86,12 @@ O grupo **Planejamento de Pessoas** reúne [Quadro e custos](./?modulo=headcount
 | Cargos e carreira | Dashboard; Estrutura de cargos; Trilhas e competências; Acomodação salarial; Sucessão; Desenvolvimento |
 
 A navegação usa o cabeçalho e as abas do fluxo unificado. Apenas uma área fica visível e acessível por vez. Setas, Home/End e histórico do navegador são suportados. Filtros e formulários mantêm seus valores na alternância; módulos mantêm a instância do iframe. Exemplos de acesso direto: `?modulo=headcount&tela=encargos` e `?modulo=carreira&tela=sucessao`.
+
+
+## Aquisição de Talentos e navegação
+
+[Avaliações Comportamentais](./?modulo=avaliacoes-comportamentais) reúne DISC e Sabotadores, aplicações, acompanhamento, resultados e devolutiva. Consulte o [escopo e os testes desta adaptação](../avaliacoes-comportamentais/README.md).
+
+A navegação lateral usa ícones, expansão automática por mouse ou foco de teclado e uma opção para fixar o menu. O conteúdo não muda de largura ao passar o mouse. No celular, permanece o acesso pelo botão Módulos.
+
+Os doze módulos começam sem registros de operação. **Dados de teste** permite inserir uma base preenchida ou remover somente seus exemplos. Os registros manuais permanecem. Quadro e custos e Cargos e carreira mantêm as movimentações/indicações manuais enquanto a base está removida e as reapresentam ao inserir a base novamente. Nenhum destes controles apaga registros de outros módulos.

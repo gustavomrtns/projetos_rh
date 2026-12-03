@@ -13,6 +13,7 @@ on:
       - "headcount/**"
       - "carreira/**"
       - "tests/**"
+      - "avaliacoes-comportamentais/**"
       - "requirements-validation.txt"
       - ".github/workflows/portfolio-validation.yml"
   pull_request:
@@ -26,6 +27,7 @@ on:
       - "headcount/**"
       - "carreira/**"
       - "tests/**"
+      - "avaliacoes-comportamentais/**"
       - "requirements-validation.txt"
       - ".github/workflows/portfolio-validation.yml"
   workflow_dispatch:
@@ -55,6 +57,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+
+      - name: Validar avaliações comportamentais
+        run: |
+          npm ci --prefix avaliacoes-comportamentais --ignore-scripts
+          npm test --prefix avaliacoes-comportamentais
+          npm run build --prefix avaliacoes-comportamentais
 
       - name: Verificar regras de planejamento
         run: node --test tests/planning.test.cjs

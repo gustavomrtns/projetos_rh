@@ -62,7 +62,7 @@ class ProfessionalPresentationTests(unittest.TestCase):
         links = [attrs["href"] for tag, attrs in elements if tag == "a"
                  and attrs.get("href", "").startswith("./gt360/?modulo=")]
         self.assertEqual(len(links), 13)
-        self.assertEqual(len(set(links)), 11)
+        self.assertEqual(len(set(links)), 12)
         for link in links:
             module = link.split("=", 1)[1]
             self.assertTrue((ROOT / module / "index.html" if module in ("headcount", "carreira") else ROOT / "gt360" / "modules" / (module + ".html")).is_file(), module)

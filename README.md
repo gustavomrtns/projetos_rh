@@ -8,7 +8,7 @@ Aplicações projetadas a partir da experiência em Recursos Humanos, pessoas e 
 
 | Projeto | Proposta | Versão pública | Documentação |
 |---|---|---|---|
-| **GT360°** | Workspace de Gestão de Pessoas com onze aplicações de jornada, desenvolvimento, pesquisas, qualidade e planejamento de pessoas. | [Explorar GT360°](https://gustavomrtns.github.io/projetos_rh/gt360/) | [Conhecer o projeto](./gt360/README.md) |
+| **GT360°** | Workspace de Gestão de Pessoas com doze aplicações de jornada, desenvolvimento, pesquisas, qualidade e planejamento de pessoas. | [Explorar GT360°](https://gustavomrtns.github.io/projetos_rh/gt360/) | [Conhecer o projeto](./gt360/README.md) |
 | **eu + horizonte** | Protótipo navegável de intranet com mural, agenda, acervo e fluxo de publicação. | [Explorar eu + horizonte](https://gustavomrtns.github.io/projetos_rh/eu-horizonte-intranet/) | [Conhecer o projeto](./eu-horizonte-intranet/README.md) |
 | **Quadro e custos** | Módulo do GT360°: simulação de headcount, posições, orçamento e projeção de custos. | [Explorar headcount](https://gustavomrtns.github.io/projetos_rh/headcount/) | [Conhecer o projeto](./headcount/README.md) |
 | **Cargos e carreira** | Módulo do GT360°: estrutura de cargos, acomodação, progressão, competências e sucessão. | [Explorar carreira](https://gustavomrtns.github.io/projetos_rh/carreira/) | [Conhecer o projeto](./carreira/README.md) |
