@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pesquisa de Engajamento Organizacional</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -300,13 +302,14 @@ h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
 <!-- IDV Editorial 02: aparência renovada; HTML e fluxos originais preservados. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <link rel="stylesheet" href="../share-modal.css">
 <script src="../qr-generator.js"></script>
 <script src="../share-modal.js"></script>
 <!-- Base fictícia compartilhada, em memória. -->
 <script src="../../shared/demo-core.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="engajamento">
 
@@ -897,7 +900,7 @@ function renderDashboard(){
   <details class="card dash-method">
     <summary>Como os resultados são calculados</summary>
     <p><strong>Média geral = resultado ÷ quantitativo de respostas.</strong> O resultado é a soma das notas; o quantitativo é o número de respostas válidas às perguntas de escala, e não o número de questionários. Cada nota tem o mesmo peso, independentemente do tamanho do bloco.</p>
-    <p><strong>Porcentagem geral = ((média geral − 1) ÷ 4) × 100.</strong> Regra percentual preservada do módulo: por exemplo, média 4,00 equivale a 75,0%. Não representa taxa de participação nem percentual de respostas favoráveis.</p>
+    <p><strong>Porcentagem geral = ((média geral − 1) ÷ 4) × 100.</strong> Uma média de 4,00 equivale a 75,0%. Não representa taxa de participação nem percentual de respostas favoráveis.</p>
     <p>Campos demográficos, textos, notas ausentes e valores fora da escala não entram no cálculo. São usadas as notas originais das perguntas atuais, sem inversão de itens; o arredondamento ocorre somente na exibição. “Não informado” reúne registros sem o dado demográfico, inclusive quando a pergunta não foi exibida.</p>
   </details>
   <div class="chart-grid" style="grid-template-columns:1fr">
@@ -1314,7 +1317,7 @@ carregarTudo();
    pula direto para o painel gerencial — a tela de "Sou Colaborador / Sou Gestor"
    só faz sentido quando o link é aberto isoladamente (fora do workspace), por
    exemplo quando um colaborador recebe o link da pesquisa para responder. */
-if(window.self !== window.top){
+if(window.self !== window.top && location.hash!=='#responder'){
   entrarAdminDemo();
   // Dentro do workspace GT360 não existe para onde "sair" — a tela de
   // escolha Colaborador/Gestor não faz sentido neste contexto (o acesso
@@ -1324,7 +1327,7 @@ if(window.self !== window.top){
   const sepSair = document.getElementById('admin-sep-sair');
   if(sepSair) sepSair.style.display = 'none';
 }
-window.addEventListener('load',function(){if(location.hash==='#responder'){entrarColaborador();document.querySelectorAll('.topbar-right .erp-admin-link').forEach(b=>b.hidden=true);}});
+if(location.hash==='#responder'){entrarColaborador();document.querySelectorAll('.topbar-right .erp-admin-link').forEach(b=>b.hidden=true);}
 </script>
 </body>
 </html>

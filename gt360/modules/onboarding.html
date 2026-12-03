@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fluxo de Onboarding — Gestão de Pessoas</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -290,10 +292,11 @@ header{background:var(--white);box-shadow:var(--shadow);display:flex;align-items
 <!-- IDV Editorial 02: camada visual compartilhada; os fluxos originais permanecem intactos. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <!-- Base fictícia compartilhada, em memória, sem persistência pessoal. -->
 <script src="../../shared/demo-core.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="onboarding">
 
@@ -366,7 +369,7 @@ header{background:var(--white);box-shadow:var(--shadow);display:flex;align-items
         <div class="field"><label>Data de Início</label><input type="date" id="f-datainicio"></div>
         <div class="field span2">
           <label>Realizará Integração?</label>
-          <div style="display:flex;gap:8px;margin-top:4px">
+          <div class="status-btns" style="display:flex;gap:8px;margin-top:4px">
             <button class="st-btn" onclick="toggleInteg(this,'sim')" id="integ-sim">Sim — realizará integração</button>
             <button class="st-btn" onclick="toggleInteg(this,'nao')" id="integ-nao">Não — apenas registro</button>
           </div>

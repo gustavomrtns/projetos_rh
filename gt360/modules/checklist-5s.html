@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Checklist 5S | Auditoria de Qualidade</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 
 <style>
@@ -461,10 +463,11 @@ textarea:focus {
 <!-- IDV Editorial 02: aparência renovada; HTML e fluxos originais preservados. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <!-- Base fictícia compartilhada e operações somente em memória. -->
 <script src="../../shared/demo-core.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="checklist-5s">
 
@@ -1039,7 +1042,7 @@ function exportarPDF() {
     if(state.notas['s'+s.id]) html += `<div class="notes"><b>Observações ${s.nome}:</b> ${state.notas['s'+s.id]}</div>`;
   });
 
-  html += '</body></html>';
+  html += '<\/body><\/html>';
   const win = window.open('','_blank');
   if(!win) { showToast('Permita popups para exportar', true); return; }
   win.document.write(html); win.document.close(); win.print();

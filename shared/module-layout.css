@@ -1,0 +1,59 @@
+/* One content grid for embedded GT360 modules and planning workspaces. */
+@media screen {
+  :root { --gt-content-width:1160px; --gt-gutter:clamp(16px,2.5vw,30px); }
+  html.gt-module-booting body { visibility:hidden; }
+  .toast:not(.show),.modal-overlay:not(.open) { visibility:hidden; }
+  .erp-unified-head,.erp-unified-tabs,
+  .planning-workspace .erp-unified-head,.planning-workspace .erp-unified-tabs {
+    box-sizing:border-box;max-width:var(--gt-content-width);width:100%;
+    margin-inline:auto;padding-inline:var(--gt-gutter);
+  }
+  .erp-unified-head,.planning-workspace .erp-unified-head { padding-top:18px;padding-bottom:14px; }
+  .erp-unified-text,.erp-unified-tools { min-width:0; }
+  .erp-unified-title { overflow-wrap:anywhere; }
+  html.erp-unified-flow main.content,html.erp-unified-flow main.admin-content {
+    padding:0!important;
+  }
+  html.erp-unified-flow main.content:has(>.view) { overflow:hidden!important; }
+  html.erp-unified-flow .admin-content>.page,
+  html.erp-unified-five-s .check-content>.page { padding:0!important; }
+  html.erp-unified-flow main.content>.container,
+  html.erp-unified-flow main.content>.view>.container,
+  html.erp-unified-flow main.content>.view>.view-inner,
+  html.erp-unified-flow .admin-content>.page>.container,
+  html.erp-unified-five-s #view-painel>.container,
+  html.erp-unified-five-s .check-content>.page>.container,
+  html.planning-workspace #app {
+    box-sizing:border-box;width:100%;max-width:var(--gt-content-width)!important;
+    margin:0 auto!important;padding:24px var(--gt-gutter) 48px!important;
+  }
+  html.erp-unified-flow main.content>.view:not(.active) { visibility:hidden; }
+  html.erp-unified-flow main.content>.view.active { visibility:visible; }
+  html.erp-unified-five-s #view-painel>.container>.header-card,
+  html.erp-unified-five-s .check-content>.page>.container>.header-card { margin-top:0!important; }
+  html.erp-unified-flow .view,html.erp-unified-flow .page,
+  html.erp-unified-five-s .page { animation:none!important;transition:none!important; }
+  .erp-unified-flow .header-inner,.erp-unified-flow .hero-inner,
+  .erp-unified-flow .header-card { flex-wrap:wrap;gap:16px; }
+  .erp-unified-flow .header-title,.erp-unified-flow .hero-title,
+  .erp-unified-flow .field,.erp-unified-flow form,
+  .planning-workspace .panel,.planning-workspace .columns>* { min-width:0; }
+  .erp-unified-flow input,.erp-unified-flow select,.erp-unified-flow textarea {
+    min-width:0;max-width:100%;
+  }
+  .erp-unified-flow .status-btns,.erp-unified-flow .header-actions,
+  .planning-workspace .panel-head { flex-wrap:wrap; }
+  .erp-unified-flow .table-scroll,.erp-unified-flow .table-wrap,
+  .erp-unified-flow .dash-table-wrap,.planning-workspace .table-wrap {
+    max-width:100%;overflow-x:auto;
+  }
+  .erp-unified-tab,.planning-workspace .erp-unified-tab { min-height:46px; }
+}
+@media screen and (max-width:760px) {
+  .erp-unified-flow .mensuracao-wrap { grid-template-columns:minmax(0,1fr); }
+  .erp-unified-flow .mensuracao-wrap>* { min-width:0; }
+  .erp-unified-head,.planning-workspace .erp-unified-head { padding-top:16px;padding-bottom:12px; }
+  .erp-unified-flow .header-inner,.erp-unified-flow .hero-inner { padding:18px!important; }
+  .erp-unified-flow .header-title,.erp-unified-flow .header-actions { width:100%; }
+  .erp-unified-tab,.planning-workspace .erp-unified-tab { min-height:44px; }
+}

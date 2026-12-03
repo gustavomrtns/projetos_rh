@@ -32,7 +32,7 @@
           </form>
         </div><div><h3>Indicações para a posição</h3><div id="nominations"></div></div></div>
         <h3>Plano de desenvolvimento do candidato selecionado</h3><p class="muted">Acompanhe as ações, os prazos e o status de desenvolvimento do candidato.</p><div id="development" class="table-wrap"></div>
-      </section><p class="footer">Confira a viabilidade de custos no <a href="../headcount/">simulador de quadro</a>. As alterações reiniciam ao recarregar a página e não são sincronizadas entre abas.</p>`;
+      </section><p class="footer">Confira a viabilidade de custos no <a href="../headcount/">simulador de quadro</a>.</p>`;
     container.setAttribute('aria-busy','false');
     function filteredJobs(){const search=$('search').value.toLocaleLowerCase('pt-BR');return d.cargos.filter(c=>(!$('family').value||c.familia===$('family').value)&&c.nome.toLocaleLowerCase('pt-BR').includes(search));}
     function renderJobs(){
@@ -105,4 +105,5 @@
     }));
     renderSuccession();
   }catch(error){container.setAttribute('aria-busy','false');container.innerHTML=`<div class="error-box" role="alert"><h2>Não foi possível abrir o mapa</h2><p>${E(error.message)}</p><button onclick="location.reload()">Tentar novamente</button></div>`;}
+  window.GTModuleBoot?.ready();
 })();
