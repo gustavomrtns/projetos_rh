@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avaliação de Prestadores de Serviço</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 /* ── VARIÁVEIS ─────────────────────────────────────────── */
@@ -536,11 +538,12 @@ header{background:var(--white);box-shadow:var(--shadow);display:flex;align-items
 <!-- IDV Editorial 02: aparência renovada; HTML e fluxos originais preservados. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <!-- Base fictícia compartilhada, em memória, sem persistência pessoal. -->
 <script src="../../shared/demo-core.js"></script>
 <script src="../print-document.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="avaliacao-pj">
 
@@ -549,7 +552,7 @@ header{background:var(--white);box-shadow:var(--shadow);display:flex;align-items
     <div class="modal-inner">
       <button class="modal-close" onclick="fecharHistorico()">×</button>
       <div class="modal-title">Histórico de Avaliações</div>
-      <div class="modal-sub">Avaliações de prestadores salvas neste navegador — clique para reabrir e revisar</div>
+      <div class="modal-sub">Avaliações de prestadores — reabra e revise os registros</div>
       <input type="text" id="busca-historico" placeholder="Buscar por empresa, unidade ou setor..." oninput="renderHistoricoPJ()" style="width:100%;padding:10px 13px;border:1.5px solid var(--gray100);border-radius:8px;font-family:'Sora',sans-serif;font-size:13px;margin-bottom:14px;outline:none;">
       <div id="lista-historico"></div>
     </div>
@@ -561,7 +564,7 @@ header{background:var(--white);box-shadow:var(--shadow);display:flex;align-items
     <div class="modal-inner">
       <button class="modal-close" onclick="fecharDashboard()">×</button>
       <div class="modal-title">Dashboard de Avaliações</div>
-      <div class="modal-sub">Panorama das avaliações de prestadores de serviço salvas neste navegador</div>
+      <div class="modal-sub">Panorama das avaliações de prestadores de serviço</div>
       <div id="dashboard-conteudo"></div>
     </div>
   </div>
@@ -1232,7 +1235,7 @@ function renderHistoricoPJ(){
   const termo = (document.getElementById('busca-historico').value||'').toLowerCase().trim();
   let lista = carregarHistoricoPJ();
   const el = document.getElementById('lista-historico');
-  if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma avaliação salva ainda neste navegador.</div>'; return; }
+  if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma avaliação registrada.</div>'; return; }
   const listaCompleta = lista;
   if(termo) lista = lista.filter(r => (r.empresa||'').toLowerCase().includes(termo) || (r.praca||'').toLowerCase().includes(termo) || (r.setor||'').toLowerCase().includes(termo));
   if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma avaliação encontrada para essa busca.</div>'; return; }
@@ -1282,8 +1285,9 @@ function showToastPJ(msg){
   const t=document.getElementById('toast');
   const original = t.textContent;
   t.textContent = msg;
+  t.classList.add('show');
   t.style.display='block';
-  setTimeout(()=>{ t.style.display='none'; t.textContent = original; },2800);
+  setTimeout(()=>{ t.classList.remove('show'); t.style.display='none'; t.textContent = original; },2800);
 }
 
 

@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avaliação de Período de Experiência</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -324,10 +326,11 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px
 <!-- IDV Editorial 02: camada visual compartilhada; os fluxos originais permanecem intactos. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <!-- Base fictícia compartilhada, em memória, sem persistência pessoal. -->
 <script src="../../shared/demo-core.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="avaliacao-clt">
 <div id="pdf-parecer" style="display:none;"></div>
@@ -350,7 +353,7 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px
     <div class="modal-inner">
       <button class="modal-close" onclick="fecharHistorico()">×</button>
       <div class="modal-title">Histórico de Avaliações</div>
-      <div class="modal-sub">Avaliações salvas neste navegador — clique para reabrir o parecer gerado</div>
+      <div class="modal-sub">Avaliações registradas — reabra o parecer gerado</div>
       <input type="text" id="busca-historico" placeholder="Buscar por nome, unidade ou setor..." oninput="renderHistoricoCLT()" style="width:100%;padding:10px 13px;border:1.5px solid var(--gray100);border-radius:8px;font-family:'Sora',sans-serif;font-size:13px;margin-bottom:14px;outline:none;">
       <div id="lista-historico"></div>
     </div>
@@ -362,7 +365,7 @@ input[type="range"]::-webkit-slider-thumb{appearance:none;width:18px;height:18px
     <div class="modal-inner">
       <button class="modal-close" onclick="fecharDashboard()">×</button>
       <div class="modal-title">Dashboard de Avaliações</div>
-      <div class="modal-sub">Panorama das avaliações de período de experiência salvas neste navegador</div>
+      <div class="modal-sub">Panorama das avaliações de período de experiência</div>
       <div id="dashboard-conteudo"></div>
     </div>
   </div>
@@ -1115,7 +1118,7 @@ function renderHistoricoCLT(){
   const termo = (document.getElementById('busca-historico').value||'').toLowerCase().trim();
   let lista = carregarHistoricoCLT();
   const el = document.getElementById('lista-historico');
-  if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma avaliação salva ainda neste navegador.</div>'; return; }
+  if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma avaliação registrada.</div>'; return; }
   const listaCompleta = lista;
   if(termo) lista = lista.filter(r => (r.nome||'').toLowerCase().includes(termo) || (r.praca||'').toLowerCase().includes(termo) || (r.setor||'').toLowerCase().includes(termo));
   if(!lista.length){ el.innerHTML = '<div class="hist-empty">Nenhuma avaliação encontrada para essa busca.</div>'; return; }

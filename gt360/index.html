@@ -125,7 +125,7 @@ iframe.view{width:100%;height:100%;border:0;background:var(--white)}
 <!-- IDV Editorial 02: camada visual compartilhada; os fluxos originais permanecem intactos. -->
 <link rel="stylesheet" href="editorial-02.css">
 <link rel="stylesheet" href="erp-modules.css">
-<link rel="stylesheet" href="workspace-erp.css">
+<link rel="stylesheet" href="workspace-erp.css?v=20261203">
 <!-- Base fictícia compartilhada, em memória, sem persistência pessoal. -->
 <script src="../shared/demo-core.js"></script>
 <style>
@@ -169,6 +169,7 @@ header>.portfolio-return{margin-left:auto}
 
   <main class="content" id="content">
     <div class="boot" id="boot" role="status" aria-live="polite"><img id="boot-logo" alt="">Carregando workspace…</div>
+    <div class="module-status" id="module-status" hidden role="status" aria-live="polite"></div>
 
     <div class="view home-view" id="home-view" inert aria-hidden="true">
       <div class="home-inner">
@@ -299,14 +300,51 @@ function montarHome(){
 }
 
 const carregados = new Set();
+const moduleTimers=new Map();
+const moduleStatus=document.getElementById('module-status');
+function atualizarStatusModulo(){
+  const frame=document.querySelector('iframe.view.active');
+  const pending=frame&&!frame.classList.contains('is-ready');
+  moduleStatus.hidden=!pending;
+  if(!pending)return;
+  moduleStatus.replaceChildren();
+  const text=document.createElement('p');
+  const failed=frame.dataset.loadState==='error';
+  text.textContent=failed?'Não foi possível abrir o módulo.':'Abrindo '+frame.title+'…';
+  moduleStatus.append(text);
+  if(failed){
+    const retry=document.createElement('button');retry.type='button';retry.textContent='Tentar novamente';
+    retry.addEventListener('click',()=>{carregarFrame(frame.id.replace('frame-',''),frame.dataset.inviteHash||'');atualizarStatusModulo();});
+    moduleStatus.append(retry);
+  }
+}
+window.addEventListener('message',event=>{
+  if(event.origin!==location.origin||!['gt360:module-ready','gt360:module-error'].includes(event.data?.type))return;
+  const frame=[...document.querySelectorAll('iframe.view')].find(item=>item.contentWindow===event.source);
+  if(!frame)return;
+  clearTimeout(moduleTimers.get(frame));moduleTimers.delete(frame);
+  const ready=event.data.type==='gt360:module-ready';
+  frame.dataset.loadState=ready?'ready':'error';frame.classList.toggle('is-ready',ready);
+  const active=frame.classList.contains('active');frame.inert=!ready||!active;frame.tabIndex=ready&&active?0:-1;
+  atualizarStatusModulo();
+});
 
 function carregarFrame(app, conviteHash=''){
   const frame = document.getElementById('frame-'+app);
+  frame.dataset.inviteHash=conviteHash;
+  clearTimeout(moduleTimers.get(frame));
+  moduleTimers.set(frame,setTimeout(()=>{
+    moduleTimers.delete(frame);frame.dataset.loadState='error';atualizarStatusModulo();
+  },15000));
+  frame.onerror=()=>{frame.dataset.loadState='error';atualizarStatusModulo();};
   const url=new URL(APP_PATH[app],location.href);
   if(app==='headcount'||app==='carreira'){
     const params=new URLSearchParams(location.search);
     ['tela','cenario'].forEach(key=>{if(params.get(key))url.searchParams.set(key,params.get(key));});
   }
+  frame.classList.remove('is-ready');
+  frame.dataset.loadState='loading';
+  url.searchParams.set('v','20261203');
   frame.src = url.href + conviteHash;
   carregados.add(app);
 }
@@ -364,7 +402,7 @@ function abrirApp(view, conviteHash=''){
     const ativo = a===view;
     const frame = document.getElementById('frame-'+a);
     frame.classList.toggle('active', ativo);
-    frame.inert = !ativo;
+    frame.inert = !ativo || !frame.classList.contains('is-ready');
     frame.tabIndex = ativo ? 0 : -1;
     frame.setAttribute('aria-hidden', String(!ativo));
   });
@@ -382,6 +420,8 @@ function abrirApp(view, conviteHash=''){
   if(view!=='home' && !carregados.has(view)){
     carregarFrame(view, conviteHash);
   }
+
+  atualizarStatusModulo();
 
   // Ao trocar de módulo, a seção que abre não deve herdar a posição de rolagem da anterior.
   if(view==='home'){

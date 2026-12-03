@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gestão de Riscos Psicossociais | GT360°</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -269,13 +271,14 @@ header{background:var(--white);box-shadow:var(--shadow);display:flex;align-items
 <!-- IDV Editorial 02: aparência renovada; HTML e fluxos originais preservados. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <link rel="stylesheet" href="../share-modal.css">
 <script src="../qr-generator.js"></script>
 <script src="../share-modal.js"></script>
 <!-- Base fictícia compartilhada, em memória. -->
 <script src="../../shared/demo-core.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="riscos">
 
@@ -1338,7 +1341,9 @@ function entrarComoAdminEmbutido(){
      pula direto para o Painel Gerencial — a escolha "Sou Gestor / Painel Gerencial"
      (e a senha do painel) só fazem sentido quando o link é aberto isoladamente,
      fora do workspace interno. */
-  if(window.self !== window.top){
+  if(location.hash==='#gestor'){
+    await entrarComo('gestor');
+  }else if(window.self !== window.top){
     entrarComoAdminEmbutido();
     // Dentro do workspace GT360 não existe para onde "sair" — a escolha
     // "Sou Gestor / Painel Gerencial" não faz sentido neste contexto.
@@ -1346,7 +1351,7 @@ function entrarComoAdminEmbutido(){
     if(btnSair) btnSair.style.display = 'none';
   }
 })();
-window.addEventListener('load',function(){if(location.hash==='#gestor')entrarComo('gestor');});
+
 </script>
 </body>
 </html>

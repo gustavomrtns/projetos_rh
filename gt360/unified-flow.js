@@ -121,8 +121,8 @@ function init5S(info){
 }
 function init(){
  const id=document.body.getAttribute("data-unified-module"),info=META[id];
- if(!info||!useAdminView(id))return;
- if(info.special==="five-s"){init5S(info);return;}
+ if(!info||!useAdminView(id)){window.GTModuleBoot?.ready();return;}
+ if(info.special==="five-s"){init5S(info);window.GTModuleBoot?.ready();return;}
  const host=document.querySelector(info.host),original=document.querySelector(info.nav);
  if(!host||!original||document.getElementById("erp-unified-shell"))return;
  const shell=makeElement("section","erp-unified-shell");
@@ -200,6 +200,7 @@ function init(){
  }
  sync();
  new MutationObserver(schedule).observe(original,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden"]});
+ window.GTModuleBoot?.ready();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
 else init();

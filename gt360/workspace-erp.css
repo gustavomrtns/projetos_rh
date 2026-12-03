@@ -102,3 +102,15 @@
 @media(prefers-reduced-motion:reduce){
   .sidebar,.view.active,.home-card,.btn-acessar{animation:none!important;transition:none!important}
 }
+
+/* Paint each frame only after its contextual navigation and initial view are ready. */
+@media screen {
+  .view,.view.active{animation:none!important;transition:none!important;transform:none!important}
+  iframe.view:not(.is-ready){visibility:hidden;opacity:0;pointer-events:none}
+  iframe.view.is-ready.active{visibility:visible;opacity:1}
+  .module-status:not([hidden]){position:absolute;inset:0;z-index:35;display:flex;
+    align-items:center;justify-content:center;flex-direction:column;gap:14px;
+    background:#f8f8f6;color:#706b65;font:500 13px 'Sora',system-ui,sans-serif}
+  .module-status button{border:1px solid #e1ddd9;background:#fff;padding:10px 16px;
+    border-radius:8px;font:600 13px 'Sora',system-ui,sans-serif;cursor:pointer}
+}

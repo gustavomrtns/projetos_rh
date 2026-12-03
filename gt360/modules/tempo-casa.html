@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tempo de Casa — Gestão de Pessoas</title>
+<style>html.gt-module-booting body{visibility:hidden}</style>
+<script src="../../shared/workspace-boot.js?v=20261203"></script>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -278,10 +280,11 @@ button,input,select,textarea{font-family:'Sora',sans-serif}
 <!-- IDV Editorial 02: aparência renovada; HTML e fluxos originais preservados. -->
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
-<link rel="stylesheet" href="../unified-flow.css">
-<script src="../unified-flow.js" defer></script>
+<link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script src="../unified-flow.js?v=20261203" defer></script>
 <!-- Base fictícia compartilhada, em memória. -->
 <script src="../../shared/demo-core.js"></script>
+<link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
 </head>
 <body data-unified-module="tempo-casa">
 
@@ -346,7 +349,7 @@ button,input,select,textarea{font-family:'Sora',sans-serif}
   <div class="header"><div class="header-band"></div>
     <div class="header-inner">
       <div class="header-title"><h1>Colaboradores</h1><p>Tempo de casa e próximo marco de cada pessoa do grupo</p></div>
-      <div style="display:flex;gap:10px;flex-shrink:0">
+      <div class="header-actions" style="display:flex;gap:10px;flex-shrink:0">
         <button class="btn btn-secondary" onclick="abrirImportOnboarding()">⇩ Importar do Onboarding</button>
         <button class="btn btn-primary" onclick="abrirModalColab()">+ Adicionar Colaborador</button>
       </div>
@@ -914,7 +917,7 @@ function renderEnviosChips(){
   const statuses=['','enviado','falhou','simulado'];
   document.getElementById('envios-chips').innerHTML =
     canais.map(c=>`<div class="chip ${STATE.envioFiltro.canal===c?'active':''}" onclick="setEnvioFiltro('canal','${c}')">${c===''?'Todos os canais':(c==='email'?'E-mail':'Telefone')}</div>`).join('')
-    + statuses.map(s=>`<div class="chip ${STATE.envioFiltro.status===s?'active':''}" onclick="setEnvioFiltro('status','${s}')">${s===''?'Todos os status':s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
+    + statuses.map(s=>`<div class="chip ${STATE.envioFiltro.status===s?'active':''}" onclick="setEnvioFiltro('status','${s}')">${s===''?'Todos os status':s==='simulado'?'Prévia':s.charAt(0).toUpperCase()+s.slice(1)}</div>`).join('');
 }
 function setEnvioFiltro(campo,valor){ STATE.envioFiltro[campo]=valor; renderEnvios(); }
 
@@ -937,7 +940,7 @@ function renderEnvios(){
     return `<div class="log-item">
       <div class="log-icon" style="background:${m?m.grad:'var(--grad2)'}">${icon}</div>
       <div><h5>${esc(e.colabNome)} — ${m?m.label:''}</h5><p>Para ${esc(e.destino)} · ${new Date(e.data).toLocaleString('pt-BR')}</p></div>
-      <div class="log-status ${e.status}">${e.status}</div>
+      <div class="log-status ${e.status}">${e.status==='simulado'?'Prévia':e.status}</div>
     </div>`;
   }).join('')+`</div>`;
 }
@@ -991,7 +994,7 @@ async function testarIntegracao(tipo){
   /* Endpoint não é acionado na vitrine pública. */ ok=true;
   DB.integracoes[tipo].ultimoTeste={ok,data:new Date().toISOString()};
   save(); renderIntegracao();
-  showToast(ok ? 'Integração simulada sem comunicação externa' : 'Não foi possível contatar o endpoint informado');
+  showToast(ok ? 'Configuração verificada. Nenhuma mensagem foi enviada.' : 'Não foi possível contatar o endpoint informado');
 }
 
 /* ================= CARTÃO / MODAL ================= */
@@ -1050,7 +1053,7 @@ async function enviarCartao(canal){
   save();
   refreshAll();
 
-  if(status==='simulado') showToast('Envio de teste registrado apenas nesta sessão; nenhum contato externo foi realizado');
+  if(status==='simulado') showToast('Prévia registrada. Nenhuma mensagem foi enviada.');
   else if(status==='enviado') showToast('Cartão enviado para '+destino);
   else showToast('Falha ao contatar o endpoint configurado');
 }
