@@ -4,7 +4,7 @@ import unittest
 import test_portfolio as infrastructure
 
 ROOT = infrastructure.ROOT
-MODULES = (*infrastructure.MODULES, 'headcount', 'carreira')
+MODULES = (*infrastructure.MODULES, 'headcount', 'carreira', 'avaliacoes-comportamentais')
 
 
 class WorkspaceAuditTests(unittest.TestCase):
@@ -30,23 +30,29 @@ class WorkspaceAuditTests(unittest.TestCase):
                         self.assertEqual(frame.locator('html').get_attribute('data-module-ready'), 'true')
                         for toast in frame.locator('.toast:not(.show)').all():
                             self.assertFalse(toast.is_visible(), module)
-                        tabs = frame.locator('.erp-unified-tabs button')
+                        frame.locator('.gt-test-data summary').click()
+                        frame.locator('[data-test-action="insert"]').click()
+                        frame.locator('.gt-test-data summary').click()
+                        tabs = frame.locator('.erp-unified-tabs button,.erp-unified-tabs a')
                         for tab in range(tabs.count()):
                             tabs.nth(tab).click()
                             metrics = frame.locator('body').evaluate('''body => {
                               const doc=body.ownerDocument;
-                              const visible=e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden';
+                              const visible=e=>{if(!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')return false;for(let p=e.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector('summary')?.contains(e))return false;}return true;};
                               const head=doc.querySelector('.erp-unified-head');
-                              const roots=[...doc.querySelectorAll('main.content>.container,main.content>.view>.container,main.content>.view>.view-inner,.admin-content>.page>.container,#view-painel>.container,.check-content>.page>.container,#app')].filter(visible);
+                              const roots=[...doc.querySelectorAll('main.content>.container,main.content>.view>.container,main.content>.view>.view-inner,.admin-content>.page>.container,#view-painel>.container,.check-content>.page>.container,#app,#assessment-content')].filter(visible);
                               return {overflow:doc.documentElement.scrollWidth>doc.documentElement.clientWidth,
+                                documentOverflow:doc.documentElement.scrollHeight>doc.documentElement.clientHeight+1,
                                 clipped:[...body.querySelectorAll('button,input,select,textarea')].filter(e=>{
                                   const r=e.getBoundingClientRect();
-                                  return visible(e)&&!e.closest('.erp-unified-tabs,.table-wrap,.table-scroll,.dash-table-wrap,.dashboard-chart-scroll')&&(r.right>doc.documentElement.clientWidth+1||r.left< -1);
+                                  return visible(e)&&!e.closest('.erp-unified-tabs,.table-wrap,.table-scroll,.dash-table-wrap,.dashboard-chart-scroll,.overflow-x-auto')&&(r.right>doc.documentElement.clientWidth+1||r.left< -1);
                                 }).map(e=>e.id||e.textContent.slice(0,50)),
                                 hiddenTabs:[...doc.querySelectorAll('main.content>.view:not(.active)')].every(e=>getComputedStyle(e).visibility==='hidden'),
                                 gutters:roots.map(e=>({body:parseFloat(getComputedStyle(e).paddingLeft),head:parseFloat(getComputedStyle(head).paddingLeft)}))};
                             }''')
                             self.assertFalse(metrics['overflow'], (module, tab, metrics))
+                            if module=='avaliacoes-comportamentais':
+                                self.assertFalse(metrics['documentOverflow'], (module, tab, metrics))
                             self.assertFalse(metrics['clipped'], (module, tab, metrics['clipped']))
                             self.assertTrue(metrics['hiddenTabs'], module)
                             self.assertTrue(metrics['gutters'], module)

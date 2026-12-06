@@ -48,6 +48,8 @@
     max-width:100%;overflow-x:auto;
   }
   .erp-unified-tab,.planning-workspace .erp-unified-tab { min-height:46px; }
+  /* Keep positioned table captions within the assessment's scrolling panel. */
+  .assessment-workspace>main { position:relative; }
 }
 @media screen and (max-width:760px) {
   .erp-unified-flow .grid2,.erp-unified-flow .grid3 { grid-template-columns:minmax(0,1fr); }

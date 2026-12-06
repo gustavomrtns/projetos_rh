@@ -125,7 +125,7 @@ iframe.view{width:100%;height:100%;border:0;background:var(--white)}
 <!-- IDV Editorial 02: camada visual compartilhada; os fluxos originais permanecem intactos. -->
 <link rel="stylesheet" href="editorial-02.css">
 <link rel="stylesheet" href="erp-modules.css">
-<link rel="stylesheet" href="workspace-erp.css?v=20261203">
+<link rel="stylesheet" href="workspace-erp.css?v=20261203-nav"><script defer src="sidebar.js?v=20261203-nav"></script>
 <!-- Base fictícia compartilhada, em memória, sem persistência pessoal. -->
 <script src="../shared/demo-core.js"></script>
 <style>
@@ -180,6 +180,7 @@ header>.portfolio-return{margin-left:auto}
       </div>
     </div>
 
+    <iframe class="view" id="frame-avaliacoes-comportamentais" title="Avaliações Comportamentais" tabindex="-1" inert aria-hidden="true"></iframe>
     <iframe class="view" id="frame-onboarding" title="Fluxo de Onboarding" tabindex="-1" inert aria-hidden="true"></iframe>
     <iframe class="view" id="frame-avaliacao-clt" title="Avaliação de Experiência" tabindex="-1" inert aria-hidden="true"></iframe>
     <iframe class="view" id="frame-avaliacao-pj" title="Avaliação de PJ" tabindex="-1" inert aria-hidden="true"></iframe>
@@ -201,6 +202,7 @@ header>.portfolio-return{margin-left:auto}
 // Config central das aplicações do workspace — adicionar uma aplicação aqui atualiza
 // automaticamente a sidebar e a página inicial (unifica o fluxo por aplicações adicionadas).
 const GROUPS_CONFIG = [
+  {id:'aquisicao',label:'Aquisição de Talentos',dot:'d1'},
   {id:'jornada',   label:'Jornada do Colaborador',        dot:'d1'},
   {id:'clima',     label:'Engajamento e Saúde Organizacional', dot:'d2'},
   {id:'talentos',  label:'Desenvolvimento e Aprendizagem',   dot:'d3'},
@@ -209,6 +211,7 @@ const GROUPS_CONFIG = [
 ];
 
 const APPS_CONFIG = [
+  {id:'avaliacoes-comportamentais',group:'aquisicao',label:'Avaliações Comportamentais',desc:'Aplicação de inventários, acompanhamento de respostas, análise de resultados e devolutivas.'},
   {id:'onboarding',           group:'jornada',   label:'Fluxo de Onboarding',              desc:'Registro, acompanhamento e dashboard do processo de integração de colaboradores.'},
   {id:'avaliacao-clt',        group:'jornada',   label:'Avaliação de Experiência',         desc:'Avaliação de desempenho e competências ao final do período de experiência, com parecer e histórico.'},
   {id:'avaliacao-pj',         group:'jornada',   label:'Avaliação de PJ',                  desc:'Avaliação de qualidade e conformidade de prestadores de serviço, com histórico de avaliações.'},
@@ -235,6 +238,7 @@ document.getElementById('logo-img').src = EDITORIAL_LOGO;
 document.getElementById('boot-logo').src = EDITORIAL_LOGO;
 
 const APP_PATH = {
+  'avaliacoes-comportamentais':'modules/avaliacoes-comportamentais/',
   'onboarding': 'modules/onboarding.html',
   'avaliacao-clt': 'modules/avaliacao-clt.html?v=20261101-sem-numeracao',
   'avaliacao-pj': 'modules/avaliacao-pj.html',
@@ -251,30 +255,20 @@ const APP_PATH = {
 // Somente os registros dos módulos: outros projetos no mesmo domínio não entram no arquivo.
 function montarSidebar(){
   const nav=document.getElementById('sidebar-nav');
-  let html=`<button class="side-item" id="side-home" onclick="abrirApp('home')" title="Início"><span class="dot dhome"></span><span class="label">Início</span></button>
+  let html=`<button class="side-item" id="side-home" onclick="abrirApp('home')" title="Início"><span class="side-icon">${GTNavigation.icon('home')}</span><span class="label">Início</span></button>
     <div class="sidebar-sep"></div>`;
   GROUPS_CONFIG.forEach(g=>{
     const itens=APPS_CONFIG.filter(a=>a.group===g.id);
     if(!itens.length) return;
     html+=`<div class="sidebar-label">${g.label}</div>`;
     itens.forEach(a=>{
-      html+=`<button class="side-item" id="side-${a.id}" onclick="abrirApp('${a.id}')" title="${a.label}"><span class="dot ${g.dot}"></span><span class="label">${a.label}</span></button>`;
+      html+=`<button class="side-item" id="side-${a.id}" onclick="abrirApp('${a.id}')" title="${a.label}"><span class="side-icon">${GTNavigation.icon(a.id)}</span><span class="label">${a.label}</span></button>`;
     });
   });
   nav.innerHTML=html;
 }
 
-function toggleSidebar(){
-  const sidebar=document.getElementById('sidebar');
-  const collapsed=sidebar.classList.toggle('collapsed');
-  const btn=document.getElementById('side-toggle');
-  if(btn){
-    btn.title=collapsed?'Expandir menu':'Recolher menu';
-    const lbl=btn.querySelector('.label');
-    if(lbl) lbl.textContent=collapsed?'Expandir':'Recolher';
-  }
-  try{ demoStore.setItem('gt360_sidebar_collapsed', collapsed?'1':'0'); }catch(e){}
-}
+function toggleSidebar(){ GTNavigation.togglePin(); }
 
 function montarHome(){
   const wrap=document.getElementById('home-grid');
@@ -290,7 +284,7 @@ function montarHome(){
       <div class="home-grid">${itens.map(a=>`
         <div class="home-card">
           <div class="home-card-band ${g.dot}"></div>
-          <div class="home-card-dot ${g.dot}"></div>
+          <div class="home-card-dot ${g.dot}" aria-hidden="true">${GTNavigation.icon(a.id)}</div>
           <h3>${a.label}</h3>
           <p>${a.desc}</p>
           <button class="btn-acessar ${g.dot}" onclick="abrirApp('${a.id}')">Acessar aplicação</button>
@@ -344,7 +338,7 @@ function carregarFrame(app, conviteHash=''){
   }
   frame.classList.remove('is-ready');
   frame.dataset.loadState='loading';
-  url.searchParams.set('v','20261203');
+  url.searchParams.set('v','20261203-data');
   frame.src = url.href + conviteHash;
   carregados.add(app);
 }
@@ -480,9 +474,7 @@ function inicializarWorkspace(){
   try{
     montarSidebar();
     montarHome();
-    try{
-      if(window.demoStore && demoStore.getItem('gt360_sidebar_collapsed')==='1' && !window.matchMedia('(max-width:780px)').matches)toggleSidebar();
-    }catch(e){}
+    GTNavigation.setup();
 
     // O shell identifica o módulo e repassa o hash para o arquivo da aplicação.
     const hash=location.hash;

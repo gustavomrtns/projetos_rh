@@ -281,10 +281,13 @@ button,input,select,textarea{font-family:'Sora',sans-serif}
 <link rel="stylesheet" href="../editorial-02.css">
 <link rel="stylesheet" href="../erp-modules.css">
 <link rel="stylesheet" href="../unified-flow.css?v=20261203">
+<script defer src="../../shared/test-data.js?v=20261203-data"></script>
+<script defer src="../../shared/test-data-adapters.js?v=20261203-data"></script>
 <script src="../unified-flow.js?v=20261203" defer></script>
 <!-- Base fictícia compartilhada, em memória. -->
-<script src="../../shared/demo-core.js"></script>
+<script src="../../shared/demo-core.js?v=20261203-data"></script>
 <link rel="stylesheet" href="../../shared/module-layout.css?v=20261203">
+<link rel="stylesheet" href="../../shared/test-data.css?v=20261203-data">
 </head>
 <body data-unified-module="tempo-casa">
 
@@ -618,6 +621,7 @@ function load(){
     if(raw){ DB=JSON.parse(raw); return; }
   }catch(e){ console.warn(e); }
   DB=seedDB();
+  DB.colaboradores=[];
   save();
 }
 function save(){ try{ demoStore.setItem(STORE_KEY,JSON.stringify(DB)); }catch(e){ console.warn(e); } }

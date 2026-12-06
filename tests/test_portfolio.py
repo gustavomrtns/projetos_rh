@@ -146,7 +146,7 @@ class BrowserSmokeTests(unittest.TestCase):
                         self.assertTrue(card.locator(".project-details").evaluate("el => el.open"))
                         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                     page.locator(".project-modules summary").click()
-                    self.assertEqual(page.locator(".module-links a").count(), 11)
+                    self.assertEqual(page.locator(".module-links a").count(), 12)
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                     self.assertFalse(errors, errors)
                 finally:
@@ -191,7 +191,7 @@ class BrowserSmokeTests(unittest.TestCase):
                         self.assertTrue(details.get_by_text("Minha participação.", exact=True).is_visible())
                     modules = page.locator(".project-modules")
                     modules.locator("summary").click()
-                    self.assertEqual(modules.locator("li a").count(), 11)
+                    self.assertEqual(modules.locator("li a").count(), 12)
                     modules.get_by_role("link", name="Fluxo de Onboarding", exact=True).click()
                     page.wait_for_url(self.base + "/gt360/?modulo=onboarding")
                     page.locator("#frame-onboarding.active").wait_for(state="visible", timeout=20000)
@@ -214,7 +214,7 @@ class BrowserSmokeTests(unittest.TestCase):
                     page.goto(self.base + "/gt360/", wait_until="domcontentloaded")
                     page.locator("#home-view.active").wait_for(state="visible", timeout=20000)
                     page.locator("#boot").wait_for(state="hidden", timeout=20000)
-                    self.assertEqual(page.locator("#home-grid .home-card").count(), 11)
+                    self.assertEqual(page.locator("#home-grid .home-card").count(), 12)
                     for module in MODULES:
                         if device == "mobile":
                             page.locator("#erp-menu-trigger").click()

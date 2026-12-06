@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/sora/800.css";
+@import "@fontsource/dm-serif-display/400.css";
+
+/* ============================================================
+   TEMA (IDV GT360°). Vermelho #c71717, verde-limão #8fff00, branco
+   e off white. Sora no texto e DM Serif Display nos títulos.
+   A paleta equivalente dos PDFs está em worker/pdf-kit.ts.
+   ============================================================ */
+@theme {
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "DM Serif Display", Georgia, serif;
+
+  --color-ink: #232220;
+  --color-paper: #f8f7f4;
+  --color-brand: #c71717;
+  --color-brand-soft: #b84c4c;
+  --color-brand-deep: #ac1515;
+  --color-lime: #8fff00;
+  --color-line: #eae5df;
+  --color-line-strong: #d7d0c8;
+  --color-mute: #58524c;
+
+  /* cores semânticas do DISC: usadas só nos componentes de resultado */
+  --color-disc-d: #c71717;
+  --color-disc-i: #e0a800;
+  --color-disc-s: #2e9e4f;
+  --color-disc-c: #1f5fd1;
+
+  --radius-card: 12px;
+}
+
+html { color-scheme: light; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0; }
+.brand-band { height: 5px; background: linear-gradient(135deg, #b84c4c 0%, #c71717 20%, #8b837d 40%, #393734 60%, #ac1515 80%, #8fff00 100%); }
+
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; border-radius: 6px; }
+[tabindex="-1"]:focus-visible { outline: none; }
+.on-dark :focus-visible { outline-color: var(--color-lime); }
+
+.strap { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-card); box-shadow: 0 2px 12px rgba(0,0,0,.05); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 10px; padding: .6rem 1rem;
+  font-weight: 600; font-size: .9rem; transition: background-color .15s, box-shadow .15s, transform .15s; min-height: 40px; cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(160deg, var(--color-brand-soft), var(--color-brand)); color: #fff; }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 0 0 3px var(--color-lime); }
+.btn-ghost { background: #fff; border: 1px solid var(--color-line); color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled) { background: var(--color-paper); }
+.btn-danger { background: #fff; border: 1px solid var(--color-brand); color: var(--color-brand); }
+.btn-danger:hover:not(:disabled) { background: #fdecec; }
+.input { width: 100%; border: 1px solid var(--color-line-strong); background: #fff; border-radius: 10px; padding: .6rem .75rem; min-height: 42px; font-size: .95rem; }
+.input:focus { border-color: var(--color-ink); }
+.label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .3rem; }
+.hint { font-size: .78rem; color: var(--color-mute); }
+.err { font-size: .78rem; color: var(--color-brand); font-weight: 600; margin-top: .25rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .25s ease-out both; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Shared GT360 module shell. */
+.assessment-workspace{height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#f8f8f6}
+.assessment-workspace .erp-unified-shell{flex:none;background:#fff}
+.assessment-workspace .erp-unified-head,.assessment-workspace .erp-unified-tabs{padding-inline:var(--gt-gutter)}
+.assessment-workspace .erp-unified-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.assessment-workspace .erp-unified-title{font:700 24px/1.3 'Sora',sans-serif;letter-spacing:-.035em}
+.assessment-workspace .erp-unified-caption{font:600 10px/1.5 'Sora',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#77716c}
+.assessment-workspace .erp-unified-subtitle{font:400 13px/1.7 'Sora',sans-serif;margin-top:5px;color:#6e6964}
+.assessment-workspace .erp-unified-tabs{display:flex;overflow-x:auto;gap:5px;border-bottom:1px solid #e8e5df}
+.assessment-workspace .erp-unified-tab{display:inline-flex;align-items:center;padding:12px 15px;border-bottom:2px solid transparent;text-decoration:none;font:600 13px/1.5 'Sora',sans-serif;white-space:nowrap}
+.assessment-workspace .erp-unified-tab.active{color:#c71717;border-bottom-color:#c71717}
+.assessment-workspace>main{flex:1;min-height:0;overflow:auto;}
+#assessment-content{box-sizing:border-box;max-width:1160px;width:100%;margin:0 auto;padding:24px clamp(16px,2.5vw,30px) 48px}
+#assessment-content h1{font:700 clamp(20px,2vw,27px)/1.35 'Sora',sans-serif;letter-spacing:-.03em}
+#assessment-content h2{font-family:'Sora',sans-serif;font-weight:700}
+#assessment-content .card{box-shadow:none}
+#assessment-content .btn-primary{background:#c71717}
+#assessment-content .rise{animation:none}
+@media(max-width:760px){#assessment-content .grid-cols-2{grid-template-columns:minmax(0,1fr)}.assessment-workspace .erp-unified-tools{width:100%}#assessment-content .min-w-\[220px\]{min-width:0;width:100%}}
+
+.assessment-portfolio-link{font:500 12px/1.5 'Sora',sans-serif;color:#b91919;text-decoration:none;padding:9px 12px;border:1px solid #dedbd7;border-radius:9px}.erp-embedded .assessment-portfolio-link{display:none}
+.erp-embedded .assessment-participant>header{display:none}
+
+@media(max-width:760px){#assessment-content .grid-cols-2>.col-span-2{grid-column:1/-1}}

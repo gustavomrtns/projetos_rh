@@ -5,7 +5,7 @@
     const d=await P.load();
     const job=id=>P.lookup(d.cargos,id), person=id=>P.lookup(d.pessoas,id);
     const opt=(id,name)=>`<option value="${E(id)}">${E(name)}</option>`;
-    let nominations=P.copy(d.sucessao),dashboard=null;
+    let nominations=GTTestData.tagged('carreira',d.sucessao),dashboard=null;
     const readiness={em_desenvolvimento_12_24_meses:'Em desenvolvimento · 12 a 24 meses',em_desenvolvimento_ate_12_meses:'Em desenvolvimento · até 12 meses',pronto_para_discussao:'Pronto para discussão'};
     const families=[...new Set(d.cargos.map(c=>c.familia))];
     container.innerHTML=`
@@ -104,6 +104,7 @@
       renderSuccession();
     }));
     renderSuccession();
+    GTTestData.planning('carreira',{insert:()=>{nominations=GTTestData.merge(nominations,GTTestData.tagged('carreira',d.sucessao));renderSuccession();},remove:()=>{nominations=GTTestData.remove('carreira',nominations);renderSuccession();}});
   }catch(error){container.setAttribute('aria-busy','false');container.innerHTML=`<div class="error-box" role="alert"><h2>Não foi possível abrir o mapa</h2><p>${E(error.message)}</p><button onclick="location.reload()">Tentar novamente</button></div>`;}
   window.GTModuleBoot?.ready();
 })();

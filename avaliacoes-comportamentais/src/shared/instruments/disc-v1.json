@@ -1,0 +1,554 @@
+{
+ "code": "disc",
+ "version": "1.0.0",
+ "name": "Inventário Comportamental DISC",
+ "shortName": "DISC",
+ "status": "active",
+ "source": {
+  "description": "Inventário comportamental DISC de 40 itens bipolares, adaptado do material Teste DISC em Planilha Excel e autorizado para uso pela Gestão de Talentos."
+ },
+ "itemKind": "bipolar",
+ "scale": {
+  "values": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "min": 1,
+  "max": 7,
+  "excludedValues": [
+   4
+  ],
+  "sharedDescriptors": {
+   "2": "low",
+   "3": "low",
+   "5": "high",
+   "6": "high"
+  },
+  "note": "Na planilha, as colunas dos valores 2 e 3 compartilham uma célula mesclada com o mesmo descritor, assim como 5 e 6. Os valores 1 e 7 têm descritores próprios (extremos)."
+ },
+ "scoring": {
+  "method": "mean",
+  "decimals": 1,
+  "threshold": 4.0,
+  "intensityLabels": {
+   "high": "Alta",
+   "low": "Baixa"
+  },
+  "note": "Média das 10 respostas de cada dimensão. Pontuação maior ou igual a 4,0: alta intensidade; menor que 4,0: baixa.",
+  "intensityNoun": "intensidade"
+ },
+ "factors": [
+  {
+   "code": "D",
+   "name": "Dominância",
+   "letter": "D"
+  },
+  {
+   "code": "I",
+   "name": "Influência",
+   "letter": "I"
+  },
+  {
+   "code": "S",
+   "name": "Estabilidade",
+   "letter": "S"
+  },
+  {
+   "code": "C",
+   "name": "Cautela",
+   "letter": "C"
+  }
+ ],
+ "content": {
+  "D": {
+   "general": "A Dominância é caracterizada por objetividade, lógica, ritmo acelerado, dinamismo, audácia e assertividade. Indivíduos dominantes têm como foco superar desafios, tomar decisões rápidas, controlar situações e alcançar resultados. São inovadores, determinados, orientados ao futuro e valorizam a autonomia.\n\nContudo, sob pressão, podem se tornar impacientes, bruscos, exigentes, agressivos e egoístas. Para evitar tais problemas, é essencial que desenvolvam maior sensibilidade às necessidades do grupo, controlem seu ritmo para acompanhar a equipe e reconheçam os limites dos projetos.\n\nSeu ambiente ideal é aquele que proporciona desafios constantes, autonomia, liberdade na tomada de decisões e supervisão limitada.",
+   "orientedTo": "moldar o meio ambiente, vencendo os obstáculos e os desafios",
+   "tendencies": "obter resultados imediatos, partir para a ação, aceitar desafios",
+   "motivation": "desafios, poder e autoridade, respostas diretas",
+   "fear": "perda de controle no seu ambiente; que se aproveitem dele",
+   "shows": "autoconfiança, capacidade de decidir e de arriscar",
+   "limitations": "falta de consideração pelos outros, impaciência",
+   "high": {
+    "isPerson": "Exigente, direta, determinada, autoritária, competitiva, decidida, questionadora, dominante",
+    "strengths": "Gosta de comandar, é objetiva, procura desafios, impõe respeito",
+    "weaknesses": "Pode causar medo, pode ser grosseira, pode correr muitos riscos, pode ser agressiva",
+    "idealPlacement": "Trabalhos em que tenha chances de comandar, ambiente que proporcione desafios constantes, locais que permitam sua livre expressão, ser proprietária, mesmo que de pequenos negócios"
+   },
+   "low": {
+    "isPerson": "Cooperante, pouco exigente, tolerante, agradavel, pacífica, hesitante, passiva, gentil.",
+    "strengths": "Boa cumpridora de ordens, é amigavel, evita conflitos, é harmonosia",
+    "weaknesses": "Pode ter dificuldade em discordar, pode ser submissa, pode demonstrar insegurança, pode parecer desinteressada",
+    "idealPlacement": "Trabalhos em que não precise comandar outras pessoas, ambientes que valorizem pessoas gentis, empregos que tenham metas de longo prazo, trabalhar para lideres que gostam de pessoas cumpridoras"
+   }
+  },
+  "I": {
+   "general": "A Persuasão, característica marcante do perfil Influente (I), é baseada em uma preocupação genuína com as pessoas, expressando-se através de simpatia, extroversão e estímulo constante aos outros. Pessoas influentes são rápidas, dinâmicas, ousadas, assertivas e comunicativas. Destacam-se por motivar naturalmente a equipe, promovendo união, entusiasmo, otimismo e um ambiente alegre e descontraído. Valorizam intensamente as interações sociais e o reconhecimento dos outros.\n\nContudo, quando excessivas, essas características podem resultar em impulsividade, falta de planejamento e desorganização, além de um foco exagerado em si mesmas, o que prejudica sua capacidade de escuta e atenção a detalhes importantes. Por isso, indivíduos influentes precisam desenvolver melhor gestão do tempo, organização e atenção às necessidades do grupo, buscando equilibrar sua comunicação para evitar o egocentrismo e potencializar ainda mais suas qualidades naturais.",
+   "orientedTo": "moldar o meio ambiente persuadindo e influenciando os outros",
+   "tendencies": "relacionar-se com pessoas, causar uma impressão favorável",
+   "motivation": "reconhecimento social, atividades em grupo, relacionar-se com os outros",
+   "fear": "rejeição social, desaprovação, perda de influência",
+   "shows": "entusiasmo, charme, sociabilidade e otimismo",
+   "limitations": "impulsividade, desorganização e dificuldade para acompanhar processos",
+   "high": {
+    "isPerson": "Brincalhona, afetiva, falante, persuasiva, calorosa, extrovertida, animada, sociável",
+    "strengths": "É bem relacionada, é entusiasmada, trabalha bem em equipe, tem boa capacidade de convencimento",
+    "weaknesses": "Pode falar demais, pode ser indiscreta, pode ser superficial, pode ser má ouvinte",
+    "idealPlacement": "Trabalho que propiciem amplo contato com o público, ambientes animados e estimulantes, locais que valorizem o trabalho em equipe, funções que demandem intensa comunicação"
+   },
+   "low": {
+    "isPerson": "Concentrada, tímida, reservada, sóbria, calada, controladora, discreta, introvertida",
+    "strengths": "É boa ouvinte, boa observadora, pensa antes de falar, é focada nas tarefas",
+    "weaknesses": "Pode sofrer calada, pode ficar isolada, pode ser ignorada, pode demonstrar frieza",
+    "idealPlacement": "Trabalhos que demandem pouco contato com o público, ambientes silenciosos, locais onde não haja necessidade de fazer política e alianças, funções que valorizem os resultados e não o relacionamento"
+   }
+  },
+  "S": {
+   "general": "A tendência \"S\" representa pessoas cooperativas, empáticas e orientadas ao trabalho em equipe. Valorizam a colaboração, a estabilidade e os processos bem definidos, preferindo rotinas claras a improvisações. São pacientes, leais, organizadas e perseverantes, com grande habilidade para manter a harmonia no grupo e apoiar colegas em momentos desafiadores.\n\nNo entanto, podem ter dificuldade para lidar com mudanças, estabelecer prioridades ou tomar decisões rápidas, além de evitar conflitos mesmo quando necessários. Precisam desenvolver mais assertividade, adaptação a mudanças e posicionamento diante de desafios. Quando bem direcionados, são fundamentais para a coesão e estabilidade das equipes.",
+   "orientedTo": "alcançar a estabilidade, realizar tarefas através da cooperação com os outros",
+   "tendencies": "ser calmo, paciente, leal e bom ouvinte",
+   "motivation": "mudanças pouco frequentes, estabilidade, apreciação sincera das suas capacidades, cooperação",
+   "fear": "ambiente turbulento, o desconhecido, mudanças bruscas, imprevisibilidade",
+   "shows": "paciência, gosto pelo trabalho em equipe, estabilidade, abordagem sistemática e calma",
+   "limitations": "pode apresentar vontade excessiva de ajudar, pondo as suas necessidades em segundo plano",
+   "high": {
+    "isPerson": "Paciente, ponderada, consistente, lenta, estável, rotineira, tranquila, calma",
+    "strengths": "Transmite confiança, adapta-se bem a trabalhos repetitivos, é previsível, tranquiliza o ambiente",
+    "weaknesses": "Pode ser muito lenta, pode ser resistente a mudanças, pode ter dificuldade para trabalhar sob pressão, pode ter dificuldade em ambiente agitados",
+    "idealPlacement": "Trabalhos estáveis e seguros, ambientes familiares e previsíveis, locais em que possam permanecer por longo prazo, Funções que valorizem mais a consistência do que a rapidez"
+   },
+   "low": {
+    "isPerson": "Impaciente, ansiosa, inquieta, hiperativa, tensa, impulsiva, agitada, acelerada",
+    "strengths": "É rápida, faz muitas atividades ao mesmo tempo, funciona bem sob pressão, tem senso de urgência",
+    "weaknesses": "Pode esquecer tarefas, pode ser precipitada, pode ter dificuldades com pessoas calmas, pode ter crises de ansiedade",
+    "idealPlacement": "Trabalhos multifuncionais, locais agitados, funções em que possa mudar de ambiente com frequência, tarefas nas quais a rapidez seja valorizada"
+   }
+  },
+  "C": {
+   "general": "A tendência \"C\" é marcada por lógica, cautela e atenção aos detalhes. Indivíduos com esse perfil são analíticos, metódicos, céticos e objetivos, prezando pela precisão, qualidade e verificação das informações. Contribuem com rigor técnico, padrões elevados e postura reflexiva, sendo fundamentais em tarefas que exigem exatidão.\n\nNo entanto, podem se perder em detalhes irrelevantes, demonstrar pessimismo e parecer frios nas relações interpessoais. Críticos por natureza, precisam cuidar para que essa postura não gere conflitos ou perda de foco. Quando equilibrados, são essenciais para garantir excelência e estrutura nos processos da equipe.",
+   "orientedTo": "trabalhar de acordo com as regras, para assegurar qualidade e precisão",
+   "tendencies": "atenção aos padrões de qualidade e aos detalhes, pensamento analítico",
+   "motivation": "expectativas quanto ao seu desempenho definidas com clareza, valorização da qualidade e da precisão",
+   "fear": "críticas ao seu trabalho, métodos poucos eficazes",
+   "shows": "precisão, capacidade de análise, ceticismo, postura fechada, formalidade",
+   "limitations": "excessivamente crítico consigo próprio e com os outros, desejo de obter e analisar informação",
+   "high": {
+    "isPerson": "Detalhista, meticulosa, perfectionista, sistemática, regrada, precisa, rígida, organizada",
+    "strengths": "Produz com qualidade, presta atenção aos detalhes, identifica falhas com precisão, gosta de cumprir regras",
+    "weaknesses": "Pode travar o sistema, pode se apegar a detalhes insignificantes, pode não delegar, pode ser inflexível",
+    "idealPlacement": "Trabalhos nos quais haja regras claras, funções em que pessoas detalhista são valorizadas, locais em que possa implementar metodologias rígidas, cargos que valorizem mais a disciplina do que  a criatividade"
+   },
+   "low": {
+    "isPerson": "Independente, desorganizada, flexível, irreverente, criativa, versátil, intuitiva, \"desligada\"",
+    "strengths": "É fechadora de negócios, vira-se sozinha, improvisa muito bem, \"preocupa-se muito mais com a floresta do que com as árvores\"",
+    "weaknesses": "Pode agir sem calcular riscos, pode ter dificuldades para terminar tarefas, pode não seguir regras, pode ser indisciplinada",
+    "idealPlacement": "Trabalhos em que haja pouco controle, funções em que a criatividade é valorizada, trabalhos pouco burocráticos, trabalhos na área de vendas"
+   }
+  }
+ },
+ "items": [
+  {
+   "code": "D1",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Extremamente Gentil",
+    "low": "Gentil",
+    "high": "Agressivo",
+    "highExtreme": "Extremamente agressivo"
+   }
+  },
+  {
+   "code": "D2",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Não confronta",
+    "low": "Evita confronto",
+    "high": "Confrontador",
+    "highExtreme": "Muito Confrontador"
+   }
+  },
+  {
+   "code": "D3",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Não exigente",
+    "low": "Pouco Exigente",
+    "high": "Exigente",
+    "highExtreme": "Muito Exigente"
+   }
+  },
+  {
+   "code": "D4",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito Obediente",
+    "low": "Obediente",
+    "high": "Dominante",
+    "highExtreme": "Muito Dominante"
+   }
+  },
+  {
+   "code": "D5",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito Cooperante",
+    "low": "Cooperante",
+    "high": "Competitivo",
+    "highExtreme": "Muito Competitivo"
+   }
+  },
+  {
+   "code": "D6",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito tolerante",
+    "low": "Tolerante",
+    "high": "Intolerante",
+    "highExtreme": "Muito Intolerante"
+   }
+  },
+  {
+   "code": "D7",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito Harmonioso",
+    "low": "Harmonioso",
+    "high": "Questionador",
+    "highExtreme": "Muito Questionador"
+   }
+  },
+  {
+   "code": "D8",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito indeciso",
+    "low": "Indeciso",
+    "high": "Decidido",
+    "highExtreme": "Muito Decidido"
+   }
+  },
+  {
+   "code": "D9",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito Cauteloso",
+    "low": "Cauteloso",
+    "high": "Ousado",
+    "highExtreme": "Muito Ousado"
+   }
+  },
+  {
+   "code": "D10",
+   "factor": "D",
+   "poles": {
+    "lowExtreme": "Muito Conciliador",
+    "low": "Conciliador",
+    "high": "Conflitivo",
+    "highExtreme": "Muito Conflitivo"
+   }
+  },
+  {
+   "code": "I1",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito Introvertido",
+    "low": "Introvertido",
+    "high": "Extrovertido",
+    "highExtreme": "Muito Extrovertido"
+   }
+  },
+  {
+   "code": "I2",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito Calado",
+    "low": "Calado",
+    "high": "Falante",
+    "highExtreme": "Muito Falante"
+   }
+  },
+  {
+   "code": "I3",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito Discreto",
+    "low": "Discreto",
+    "high": "Pouco Discreto",
+    "highExtreme": "Indiscreto"
+   }
+  },
+  {
+   "code": "I4",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito Fechado",
+    "low": "Fechado",
+    "high": "Sociável",
+    "highExtreme": "Muito sociável"
+   }
+  },
+  {
+   "code": "I5",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito Retraído",
+    "low": "Retraído",
+    "high": "Expansivo",
+    "highExtreme": "Muito expansivo"
+   }
+  },
+  {
+   "code": "I6",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito Sério",
+    "low": "Sério",
+    "high": "Brincalhão",
+    "highExtreme": "Muito Brincalhão"
+   }
+  },
+  {
+   "code": "I7",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Odeia Festas",
+    "low": "Evita festas",
+    "high": "Gosta de festas",
+    "highExtreme": "Adora Festas"
+   }
+  },
+  {
+   "code": "I8",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito frio",
+    "low": "Frio",
+    "high": "Caloroso",
+    "highExtreme": "Muito Caloroso"
+   }
+  },
+  {
+   "code": "I9",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Muito inibido",
+    "low": "Inibido",
+    "high": "Desinibido",
+    "highExtreme": "Muito Desinibido"
+   }
+  },
+  {
+   "code": "I10",
+   "factor": "I",
+   "poles": {
+    "lowExtreme": "Sem emoção",
+    "low": "Pouco emotivo",
+    "high": "Emotivo",
+    "highExtreme": "Muito Emotivo"
+   }
+  },
+  {
+   "code": "S1",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito Intranquilo",
+    "low": "Intranquilo",
+    "high": "Tranquilo",
+    "highExtreme": "Muito Tranquilo"
+   }
+  },
+  {
+   "code": "S2",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito Rápido",
+    "low": "Rápido",
+    "high": "Lento",
+    "highExtreme": "Muito Lento"
+   }
+  },
+  {
+   "code": "S3",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito instável",
+    "low": "Instável",
+    "high": "Estável",
+    "highExtreme": "Muito estável"
+   }
+  },
+  {
+   "code": "S4",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito Impaciente",
+    "low": "Impaciente",
+    "high": "Paciente",
+    "highExtreme": "Muito Paciente"
+   }
+  },
+  {
+   "code": "S5",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito Agitado",
+    "low": "Agitado",
+    "high": "Calmo",
+    "highExtreme": "Muito Calmo"
+   }
+  },
+  {
+   "code": "S6",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito Ansioso",
+    "low": "Ansioso",
+    "high": "Sereno",
+    "highExtreme": "Muito Sereno"
+   }
+  },
+  {
+   "code": "S7",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muda demais",
+    "low": "Busca mudanças",
+    "high": "Evita mudanças",
+    "highExtreme": "Odeia Mudanças"
+   }
+  },
+  {
+   "code": "S8",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito Acelerado",
+    "low": "Acelerado",
+    "high": "Vagaroso",
+    "highExtreme": "Muito Vagaraso"
+   }
+  },
+  {
+   "code": "S9",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Muito impulsivo",
+    "low": "Impulsivo",
+    "high": "Reflexivo",
+    "highExtreme": "Muito Reflexivo"
+   }
+  },
+  {
+   "code": "S10",
+   "factor": "S",
+   "poles": {
+    "lowExtreme": "Odeia Rotina",
+    "low": "Evita Rotina",
+    "high": "Gosta de Rotina",
+    "highExtreme": "Adora Rotina"
+   }
+  },
+  {
+   "code": "C1",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Odeia Detalhes",
+    "low": "Pouco detalhista",
+    "high": "Detalhista",
+    "highExtreme": "Muito detalhista"
+   }
+  },
+  {
+   "code": "C2",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito desorganizado",
+    "low": "Desorganizado",
+    "high": "Organizado",
+    "highExtreme": "Muito Organizado"
+   }
+  },
+  {
+   "code": "C3",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Improvisa demais",
+    "low": "Improvisa",
+    "high": "Previsível",
+    "highExtreme": "Muito Previsível"
+   }
+  },
+  {
+   "code": "C4",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Flexível demais",
+    "low": "Flexível",
+    "high": "Inflexível",
+    "highExtreme": "Muito Inflexível"
+   }
+  },
+  {
+   "code": "C5",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito intuitivo",
+    "low": "Intuitivo",
+    "high": "Analítico",
+    "highExtreme": "Muito Analítico"
+   }
+  },
+  {
+   "code": "C6",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito criativo",
+    "low": "Criativo",
+    "high": "Conservador",
+    "highExtreme": "Muito Conservador"
+   }
+  },
+  {
+   "code": "C7",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito Adaptável",
+    "low": "Adaptável",
+    "high": "Rígido",
+    "highExtreme": "Muito rígido"
+   }
+  },
+  {
+   "code": "C8",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito Informal",
+    "low": "Informal",
+    "high": "Formal",
+    "highExtreme": "Muito Formal"
+   }
+  },
+  {
+   "code": "C9",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito indisciplinado",
+    "low": "Indisciplinado",
+    "high": "Disciplinado",
+    "highExtreme": "Muito Disciplinado"
+   }
+  },
+  {
+   "code": "C10",
+   "factor": "C",
+   "poles": {
+    "lowExtreme": "Muito arbitrário",
+    "low": "Arbitrário",
+    "high": "Metódico",
+    "highExtreme": "Muito Metódico"
+   }
+  }
+ ]
+}
