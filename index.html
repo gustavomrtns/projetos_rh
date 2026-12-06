@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Manoel Gustavo. Recursos Humanos, pessoas, processos e tecnologia. Conheça os projetos GT360°, Quadro e custos, Cargos e carreira e eu + horizonte.">
+  <meta name="description" content="Manoel Gustavo. Recursos Humanos, pessoas, processos e tecnologia. Conheça o GT360°: aquisição de talentos, riscos psicossociais, planejamento de pessoas, cargos, custos e carreira.">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="index,follow">
   <title>Manoel Gustavo | Pessoas, processos e projetos</title>
@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/portfolio/portfolio.css">
-  <script defer src="./assets/portfolio/portfolio.js"></script>
+  <link rel="stylesheet" href="./assets/portfolio/portfolio.css?v=20261206-processos">
+  <script defer src="./assets/portfolio/portfolio.js?v=20261206-processos"></script>
 </head>
 <body>
   <a class="skip-link" href="#projetos">Pular para os projetos</a>
@@ -40,15 +40,15 @@
     </section>
     <section class="projects wrap" id="projetos" aria-labelledby="projects-title">
       <div class="section-title"><h2 id="projects-title">Aplicações que <span>projetei.</span></h2><p>Da jornada das pessoas ao planejamento do negócio. Explore cada processo ao longo da página.</p></div>
-      <div class="project-index" aria-label="Acesso rápido aos projetos"><a href="#gt360-projeto">GT360°</a><a href="#headcount-projeto">Quadro e custos</a><a href="#carreira-projeto">Cargos e carreira</a><a href="#eu-horizonte">eu + horizonte</a></div>
+      <nav class="project-index" aria-label="Acesso rápido aos projetos"><a href="#gt360-projeto">GT360°</a><a href="#avaliacoes-projeto">Aquisição de talentos</a><a href="#riscos-projeto">Saúde organizacional</a><a href="#planejamento-projeto">Planejamento de pessoas</a><a href="#eu-horizonte">Comunicação interna</a></nav>
       <div class="project-grid" id="solucoes-digitais">
         <article class="project-card" id="gt360-projeto" data-reveal aria-labelledby="gt360-projeto-title">
           <div class="project-copy">
             <p class="project-category">Jornada e gestão de pessoas</p>
             <div class="project-heading"><h3 id="gt360-projeto-title">GT360°</h3><span class="project-state">Workspace de Gestão de Pessoas</span></div>
             <p class="project-purpose">Processos conectados para acompanhar a jornada das pessoas.</p>
-            <p class="project-description">Integração, avaliações, desenvolvimento, pesquisas e planejamento reunidos em doze aplicações. Um ambiente para organizar rotinas e ampliar a leitura sobre o que acontece com as pessoas.</p>
-            <ul class="process-focus"><li>Jornada do colaborador e desenvolvimento</li><li>Engajamento, saúde organizacional e qualidade</li><li>Planejamento do quadro, custos e carreira</li></ul>
+            <p class="project-description">Aquisição de talentos, integração, desenvolvimento, saúde organizacional e planejamento reunidos em doze aplicações. Um ambiente para organizar rotinas e ampliar a leitura sobre o que acontece com as pessoas.</p>
+            <ul class="process-focus"><li>Aquisição de talentos e jornada do colaborador</li><li>Engajamento, saúde organizacional e qualidade</li><li>Planejamento do quadro, custos e carreira</li></ul>
             <div class="project-actions"><a class="button" href="./gt360/">Explorar aplicação</a><a class="inline-link" href="https://github.com/gustavomrtns/projetos_rh/tree/main/gt360" target="_blank" rel="noopener noreferrer">Ver no GitHub</a></div>
 
             <details class="project-details">
@@ -79,15 +79,53 @@
           <a class="project-visual" href="./gt360/" aria-label="Explorar GT360°"><img src="./gt360/gt360-case-editorial.svg?v=20261122" alt="Visão das aplicações e dos processos de Gestão de Pessoas no GT360°" width="1600" height="1120" loading="lazy" decoding="async"></a>
         </article>
 
+        <article class="project-card process-highlight" id="avaliacoes-projeto" data-reveal aria-labelledby="avaliacoes-projeto-title">
+          <div class="project-copy">
+            <p class="project-category">Aquisição de talentos</p>
+            <div class="project-heading"><h3 id="avaliacoes-projeto-title">Avaliações Comportamentais</h3><span class="project-state">Módulo do GT360° · DISC e Sabotadores</span></div>
+            <p class="project-purpose">Da aplicação à devolutiva, um fluxo para conhecer melhor as pessoas.</p>
+            <p class="project-description">Organize aplicações por vaga ou processo seletivo, compartilhe o acesso ao participante e acompanhe o preenchimento. Os resultados reúnem a leitura dos instrumentos para apoiar entrevistas e conversas de devolutiva.</p>
+            <ul class="process-focus"><li>Aplicações e acesso do participante por link</li><li>Acompanhamento de pendências e conclusões</li><li>Resultados individuais e relatórios em PDF</li></ul>
+            <div class="project-actions"><a class="button" href="./gt360/?modulo=avaliacoes-comportamentais">Explorar avaliações</a><a class="inline-link" href="https://github.com/gustavomrtns/projetos_rh/tree/main/avaliacoes-comportamentais" target="_blank" rel="noopener noreferrer">Ver no GitHub</a></div>
+            <details class="project-details"><summary>Sobre o projeto e minha participação</summary><div class="detail-body">
+              <p><strong>A necessidade.</strong> Organizar a aplicação de inventários e o acompanhamento de participantes no processo de aquisição de talentos.</p>
+              <p><strong>Minha participação.</strong> Adaptação do módulo ao workspace, desenho do fluxo entre RH e participante, organização da apresentação dos resultados e validação funcional.</p>
+              <p><strong>A entrega.</strong> Painel de aplicações, preenchimento por link, recebimento dos resultados, devolutiva e exportações PDF e CSV, preservando os instrumentos e o motor de cálculo de origem.</p>
+            </div></details>
+          </div>
+          <a class="project-visual" href="./gt360/?modulo=avaliacoes-comportamentais" aria-label="Explorar Avaliações Comportamentais"><img src="./assets/portfolio/avaliacoes-case.svg" alt="Fluxo de avaliações comportamentais: aplicação, acompanhamento e devolutiva com DISC e Sabotadores" width="1600" height="1120" loading="lazy" decoding="async"></a>
+        </article>
+
+        <article class="project-card process-highlight" id="riscos-projeto" data-reveal aria-labelledby="riscos-projeto-title">
+          <div class="project-copy">
+            <p class="project-category">Saúde organizacional · NR-1 e GRO</p>
+            <div class="project-heading"><h3 id="riscos-projeto-title">Gestão de Riscos Psicossociais</h3><span class="project-state">Módulo do GT360°</span></div>
+            <p class="project-purpose">Da leitura dos fatores de risco ao acompanhamento das ações.</p>
+            <p class="project-description">Apoio ao Gerenciamento de Riscos Ocupacionais (GRO) previsto na NR-1, com foco nos fatores psicossociais relacionados ao trabalho. O módulo organiza planos de ação, prioridades, responsáveis e prazos, conectando a análise por unidade e setor à atuação dos gestores.</p>
+            <ul class="process-focus"><li>Registro por dimensão, unidade e setor / GHE</li><li>Planos de ação com responsáveis e prazos</li><li>Pendências, indicadores e exportação dos registros</li></ul>
+            <div class="project-actions"><a class="button" href="./gt360/?modulo=riscos-psicossociais">Explorar gestão de riscos</a><a class="inline-link" href="https://github.com/gustavomrtns/projetos_rh/blob/main/gt360/modules/riscos-psicossociais.html" target="_blank" rel="noopener noreferrer">Ver no GitHub</a></div>
+            <details class="project-details"><summary>Sobre o projeto e minha participação</summary><div class="detail-body">
+              <p><strong>A necessidade.</strong> Organizar o desdobramento das análises de fatores psicossociais em ações, com visibilidade sobre responsáveis, prazos e setores pendentes.</p>
+              <p><strong>Minha participação.</strong> Estruturação do fluxo de registro, desenho dos campos dos planos de ação, organização dos indicadores e validação funcional do acompanhamento.</p>
+              <p><strong>A entrega.</strong> Registro e revisão dos planos, consolidação por unidade e setor / GHE, acompanhamento de prioridades e status, relatórios e exportações para apoiar a gestão das medidas de prevenção.</p>
+              <p><a class="reference-link" href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1" target="_blank" rel="noopener noreferrer">Contexto de aplicação: NR-1 e GRO · Ministério do Trabalho e Emprego</a></p>
+            </div></details>
+          </div>
+          <a class="project-visual" href="./gt360/?modulo=riscos-psicossociais" aria-label="Explorar Gestão de Riscos Psicossociais"><img src="./assets/portfolio/riscos-case.svg" alt="Gestão dos fatores psicossociais no GRO: leitura por dimensão, plano de ação e acompanhamento" width="1600" height="1120" loading="lazy" decoding="async"></a>
+        </article>
+
+        <section class="planning-group" id="planejamento-projeto" aria-labelledby="planejamento-title">
+          <div class="planning-intro"><p class="project-category">Planejamento de pessoas</p><h3 id="planejamento-title">Estrutura, custos e futuro<br>na mesma conversa.</h3><p>Do quadro e da remuneração aos caminhos de carreira e sucessão: dois módulos complementares para conectar decisões sobre pessoas à capacidade do negócio.</p></div>
+          <div class="planning-pair">
         <article class="project-card" id="headcount-projeto" data-reveal aria-labelledby="headcount-projeto-title">
           <div class="project-copy">
-            <p class="project-category">Planejamento do negócio</p>
-            <div class="project-heading"><h3 id="headcount-projeto-title">Quadro e custos</h3><span class="project-state">Módulo do GT360°</span></div>
+            <p class="project-category">Quadro, remuneração e orçamento</p>
+            <div class="project-heading"><h4 id="headcount-projeto-title">Quadro e custos</h4><span class="project-state">Módulo do GT360°</span></div>
             <p class="project-purpose">Visibilidade para planejar o quadro e o orçamento de pessoas.</p>
-            <p class="project-description">Uma movimentação no quadro também muda o custo da operação. A aplicação conecta posições, remuneração, encargos e benefícios para comparar cenários e antecipar seus impactos no orçamento.</p>
+            <p class="project-description">Compare posições, remuneração, encargos e benefícios para antecipar o impacto das movimentações no orçamento e na operação.</p>
             <ul class="process-focus"><li>Quadro aprovado, ocupação e vagas por unidade</li><li>Custo de pessoas, encargos e reflexos de folha</li><li>Evolução mensal e impacto anual dos cenários</li></ul>
             <div class="project-actions"><a class="button" href="./headcount/">Explorar aplicação</a><a class="inline-link" href="https://github.com/gustavomrtns/projetos_rh/tree/main/headcount" target="_blank" rel="noopener noreferrer">Ver no GitHub</a></div>
-            <p class="module-origin">Integra o GT360° e ganha aqui um recorte próprio de planejamento e previsibilidade. <a href="./gt360/?modulo=headcount">Explorar dentro do workspace</a></p>
+            <p class="module-origin">Planejamento de posições e custos no GT360°. <a href="./gt360/?modulo=headcount">Explorar dentro do workspace</a></p>
             <details class="project-details"><summary>Sobre o projeto e minha participação</summary><div class="detail-body">
               <p><strong>A necessidade.</strong> Antecipar o efeito das movimentações de pessoas sobre o quadro e os custos.</p>
               <p><strong>Minha participação.</strong> Ideação, desenho dos fluxos, modelagem de dados, definição de regras e validação funcional da aplicação.</p>
@@ -99,13 +137,13 @@
 
         <article class="project-card" id="carreira-projeto" data-reveal aria-labelledby="carreira-projeto-title">
           <div class="project-copy">
-            <p class="project-category">Estrutura e desenvolvimento</p>
-            <div class="project-heading"><h3 id="carreira-projeto-title">Cargos e carreira</h3><span class="project-state">Módulo do GT360°</span></div>
+            <p class="project-category">Cargos, carreira e sucessão</p>
+            <div class="project-heading"><h4 id="carreira-projeto-title">Cargos e carreira</h4><span class="project-state">Módulo do GT360°</span></div>
             <p class="project-purpose">Clareza sobre estrutura, remuneração e próximos passos.</p>
-            <p class="project-description">Cargos, faixas e competências se conectam às conversas sobre desenvolvimento. O mapa permite analisar enquadramentos, explorar caminhos de carreira e acompanhar propostas e indicações de sucessão.</p>
+            <p class="project-description">Conecte cargos, faixas salariais e competências para analisar enquadramentos, estruturar caminhos de carreira e acompanhar indicações de sucessão.</p>
             <ul class="process-focus"><li>Estrutura de cargos e enquadramento salarial</li><li>Trilhas, competências e planos de desenvolvimento</li><li>Impacto das propostas e horizontes de sucessão</li></ul>
             <div class="project-actions"><a class="button" href="./carreira/">Explorar aplicação</a><a class="inline-link" href="https://github.com/gustavomrtns/projetos_rh/tree/main/carreira" target="_blank" rel="noopener noreferrer">Ver no GitHub</a></div>
-            <p class="module-origin">Integra o GT360° e ganha aqui um recorte próprio de estrutura e desenvolvimento de pessoas. <a href="./gt360/?modulo=carreira">Explorar dentro do workspace</a></p>
+            <p class="module-origin">Estrutura e desenvolvimento de pessoas no GT360°. <a href="./gt360/?modulo=carreira">Explorar dentro do workspace</a></p>
             <details class="project-details"><summary>Sobre o projeto e minha participação</summary><div class="detail-body">
               <p><strong>A necessidade.</strong> Dar clareza à estrutura de cargos e apoiar conversas sobre desenvolvimento e próximos passos.</p>
               <p><strong>Minha participação.</strong> Ideação, desenho dos fluxos, modelagem de dados, definição de regras e validação funcional da aplicação.</p>
@@ -114,6 +152,9 @@
           </div>
           <a class="project-visual" href="./carreira/" aria-label="Explorar Cargos e carreira"><img src="./carreira/case.svg" alt="Apresentação da estrutura de cargos, carreira e sucessão" width="1600" height="1120" loading="lazy" decoding="async"></a>
         </article>
+
+          </div>
+        </section>
 
         <article class="project-card" id="eu-horizonte" data-reveal aria-labelledby="eu-horizonte-title">
           <div class="project-copy">

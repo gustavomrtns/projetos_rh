@@ -101,7 +101,7 @@ class BrowserSmokeTests(unittest.TestCase):
         page.set_default_timeout(12000)
         return context, page
 
-    def test_portfolio_has_four_working_case_links_and_images(self):
+    def test_portfolio_has_six_working_case_links_and_images(self):
         for device in DEVICES:
             with self.subTest(device=device):
                 context, page = self._new_page(device)
@@ -110,8 +110,10 @@ class BrowserSmokeTests(unittest.TestCase):
                     page.locator("#projetos").scroll_into_view_if_needed()
                     for href in ("./gt360/", "./eu-horizonte-intranet/", "./headcount/", "./carreira/"):
                         self.assertEqual(page.locator(f'#projetos a[href="{href}"]').count(), 2, href)
+                    for module in ("avaliacoes-comportamentais", "riscos-psicossociais"):
+                        self.assertEqual(page.locator(f'#projetos a[href="./gt360/?modulo={module}"]').count(), 3)
                     images = page.locator("#projetos .project-visual img")
-                    self.assertEqual(images.count(), 4)
+                    self.assertEqual(images.count(), 6)
                     for img in images.all():
                         img.scroll_into_view_if_needed()
                         self.assertGreater(img.evaluate("(im) => im.decode().then(() => im.naturalWidth)"), 0)
@@ -137,7 +139,7 @@ class BrowserSmokeTests(unittest.TestCase):
                             self.assertGreaterEqual(link.bounding_box()["height"], 44, selector)
                     page.get_by_role("navigation").get_by_role("link", name="Projetos", exact=True).click()
                     self.assertGreaterEqual(page.locator("#projects-title").bounding_box()["y"], page.locator(".site-header").bounding_box()["height"] - 1)
-                    for project in ("gt360-projeto", "headcount-projeto", "carreira-projeto", "eu-horizonte"):
+                    for project in ("gt360-projeto", "avaliacoes-projeto", "riscos-projeto", "headcount-projeto", "carreira-projeto", "eu-horizonte"):
                         card = page.locator("#" + project)
                         image = card.locator(".project-visual img")
                         image.scroll_into_view_if_needed()
@@ -161,15 +163,27 @@ class BrowserSmokeTests(unittest.TestCase):
                     page.goto(self.base + "/", wait_until="domcontentloaded")
                     self.assertTrue(page.locator("#sobre h1").is_visible())
                     self.assertLess(page.locator("#sobre").bounding_box()["y"], page.locator("#projetos").bounding_box()["y"])
-                    self.assertEqual(page.locator(".project-card").count(), 4)
-                    page.locator(".project-index a[href='#headcount-projeto']").click()
-                    page.wait_for_url(self.base + "/#headcount-projeto")
-                    page.wait_for_function("document.querySelector('#headcount-projeto').classList.contains('is-visible')")
-                    self.assertIn("GT360°", page.locator("#headcount-projeto .module-origin").inner_text())
-                    page.locator(".project-index a[href='#carreira-projeto']").click()
-                    page.wait_for_url(self.base + "/#carreira-projeto")
-                    page.wait_for_function("document.querySelector('#carreira-projeto').classList.contains('is-visible')")
-                    self.assertIn("GT360°", page.locator("#carreira-projeto .module-origin").inner_text())
+                    self.assertEqual(page.locator(".project-card").count(), 6)
+                    targets = ["gt360-projeto", "avaliacoes-projeto", "riscos-projeto", "planejamento-projeto", "eu-horizonte"]
+                    self.assertEqual(page.locator(".project-index a").evaluate_all("es=>es.map(e=>e.hash.slice(1))"), targets)
+                    for target in targets:
+                        page.locator(f".project-index a[href='#{target}']").click()
+                        page.wait_for_url(self.base + "/#" + target)
+                        if target != 'planejamento-projeto':
+                            page.wait_for_function("id=>document.getElementById(id).classList.contains('is-visible')", arg=target)
+                    page.locator(".project-index a[href='#planejamento-projeto']").click()
+                    page.wait_for_url(self.base + "/#planejamento-projeto")
+                    for module in ('headcount-projeto', 'carreira-projeto'):
+                        page.wait_for_function("id=>document.getElementById(id).classList.contains('is-visible')", arg=module)
+                        self.assertIn("GT360°", page.locator('#'+module+' .module-origin').inner_text())
+                    headcount=page.locator('#headcount-projeto').bounding_box()
+                    career=page.locator('#carreira-projeto').bounding_box()
+                    if device=='desktop':
+                        self.assertAlmostEqual(headcount['y'],career['y'],delta=1)
+                        self.assertGreater(career['x'],headcount['x']+headcount['width'])
+                    else:
+                        self.assertAlmostEqual(headcount['x'],career['x'],delta=1)
+                        self.assertGreater(career['y'],headcount['y']+headcount['height'])
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), page.viewport_size["width"])
                 finally:
                     context.close()

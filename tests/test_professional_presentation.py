@@ -29,8 +29,8 @@ class ProfessionalPresentationTests(unittest.TestCase):
         ids = {attrs.get("id") for _, attrs in elements}
         projects = [attrs for tag, attrs in elements if tag == "article"
                     and "project-card" in attrs.get("class", "").split()]
-        self.assertEqual(len(projects), 4)
-        self.assertEqual({attrs["id"] for attrs in projects}, {"gt360-projeto", "eu-horizonte", "headcount-projeto", "carreira-projeto"})
+        self.assertEqual(len(projects), 6)
+        self.assertEqual({attrs["id"] for attrs in projects}, {"gt360-projeto", "avaliacoes-projeto", "riscos-projeto", "eu-horizonte", "headcount-projeto", "carreira-projeto"})
         self.assertIn("sobre", ids)
         self.assertTrue({"experiencia", "formacao", "certificacoes", "acoes-dho"}.isdisjoint(ids))
         self.assertIn("que <span>projetei.</span>", content)
@@ -61,7 +61,7 @@ class ProfessionalPresentationTests(unittest.TestCase):
         elements = Elements((ROOT / "index.html").read_text(encoding="utf-8")).elements
         links = [attrs["href"] for tag, attrs in elements if tag == "a"
                  and attrs.get("href", "").startswith("./gt360/?modulo=")]
-        self.assertEqual(len(links), 14)
+        self.assertEqual(len(links), 18)
         self.assertEqual(len(set(links)), 12)
         for link in links:
             module = link.split("=", 1)[1]
