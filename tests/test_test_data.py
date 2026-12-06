@@ -74,6 +74,7 @@ class TestDataFlows(unittest.TestCase):
             self._action(frame,'insert');self._action(frame,'remove')
             self.assertEqual(frame.locator('#f-colaborador').input_value(),'Rascunho ainda não salvo')
             frame.get_by_role('button',name='Abrir Dashboard',exact=True).click()
+            frame.get_by_role('button',name='Mostrar Listagem Completa',exact=True).click()
             self.assertTrue(frame.locator('#page-dashboard').get_by_text('Pessoa cadastrada manualmente',exact=True).first.is_visible())
         finally:context.close()
 

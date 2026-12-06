@@ -284,7 +284,7 @@ function montarHome(){
       <div class="home-grid">${itens.map(a=>`
         <div class="home-card">
           <div class="home-card-band ${g.dot}"></div>
-          <div class="home-card-dot ${g.dot}"></div>
+          <div class="home-card-dot ${g.dot}" aria-hidden="true">${GTNavigation.icon(a.id)}</div>
           <h3>${a.label}</h3>
           <p>${a.desc}</p>
           <button class="btn-acessar ${g.dot}" onclick="abrirApp('${a.id}')">Acessar aplicação</button>

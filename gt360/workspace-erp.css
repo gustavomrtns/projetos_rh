@@ -28,6 +28,7 @@
   .home-card-band{display:none}
   .home-card-dot{background:#f3f2f0!important;color:#c71717!important;
     height:29px;width:29px;margin-bottom:17px}
+  .home-card-dot svg{width:19px;height:19px}
   .home-card h3{font-size:15px;letter-spacing:-.015em}
   .home-card p{font-size:12px;line-height:1.55;margin:7px 0 17px;
     -webkit-line-clamp:3;display:-webkit-box}
