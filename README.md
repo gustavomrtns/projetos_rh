@@ -47,6 +47,6 @@ Headcount e carreira também são módulos do GT360°, dentro do grupo Planejame
 
 ## Apresentação do portfólio
 
-A página abre com uma apresentação profissional breve e segue com os projetos ao longo do scroll: GT360°, Quadro e custos, Cargos e carreira e eu + horizonte. Cada projeto apresenta propósito, processos contemplados e participação na construção, com navegação direta. Quadro e custos e Cargos e carreira têm seções próprias e são identificados como módulos do GT360°, com acesso também pelo workspace.
+A página abre com uma apresentação profissional breve e segue os processos do negócio: GT360° como workspace integrado, Avaliações Comportamentais em Aquisição de Talentos, Gestão de Riscos Psicossociais em Saúde Organizacional, Planejamento de Pessoas e comunicação interna com eu + horizonte. O destaque de riscos apresenta o apoio do módulo aos planos de ação no contexto da NR-1 e do GRO, com referência oficial no detalhamento. Quadro e custos e Cargos e carreira ficam juntos na seção Planejamento de Pessoas, lado a lado em desktop e empilhados no celular. Os seis destaques apresentam propósito, processos e participação na construção, preservando links diretos para as aplicações e para o workspace.
 
 A identidade preserva branco, vermelho e verde, com o retrato aprovado. As transições de entrada respeitam a preferência por movimento reduzido. O conteúdo permanece acessível sem JavaScript; há atalhos para cada projeto e links de contato ao final. Os estilos e comportamentos da página estão em `assets/portfolio/`.
