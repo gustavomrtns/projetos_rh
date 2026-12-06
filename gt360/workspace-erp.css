@@ -170,3 +170,5 @@
   .sidebar .side-item{gap:12px}
   .sidebar .erp-menu-head{flex-shrink:0}
 }
+
+@media screen {#sidebar-nav::-webkit-scrollbar-button{display:none}}

@@ -54,6 +54,7 @@
       const index=treinamentos.findIndex(t=>t.id===-600);
       questionarios=add(questionarios,[{id:-650,treino_idx:String(index),treino_nome:treinamentos[index].nome,titulo:'Aproveitamento da integração',perguntas:[{id:'gt-q1',texto:'Qual prática fortalece a integração?',opcoes:['Compartilhar os fluxos e os contatos de apoio.','Concentrar todas as informações em uma pessoa.'],correta:0}],salvo_em:stamp}]);
       impactos=add(impactos,[{id:-660,treino_idx:String(index),treino_nome:treinamentos[index].nome,questionario_id:-650,nome:people[0].nome,setor:people[0].setor,avaliador:people[2].nome,data:date,respostas:{'gt-q1':{idx:0,pct:100}},comentario:'Conteúdo aplicado na rotina.',score:100,salvo_em:stamp}]);
+      inscricoes=add(inscricoes,people.map((p,i)=>({id:-680-i,treinoId:String(treinamentos[index].id),nome:p.nome,matricula:'GT-'+(101+i),cargo:p.cargo,setor:p.setor,unidade:p.unidade,email:p.email,presenca:i<4,data:stamp})));
       turmas=add(turmas,[{id:-670,data:date,qtd:5,desc:'Integração e Cultura'}]);refresh();
     },remove(){
       impactos=drop(impactos);questionarios=drop(questionarios);inscricoes=drop(inscricoes);turmas=drop(turmas);
@@ -67,7 +68,7 @@
   }else if(id==='checklist-5s'){
     const refresh=()=>{salvarAgendamentos();renderPainel();renderHistoricoAuditorias();};
     T.register(id,{count:()=>count(carregarAuditorias())+count(agendamentos),insert(){
-      const audits=people.slice(0,2).map((p,i)=>{const checks={};SS.forEach(s=>s.itens.forEach((item,j)=>checks['s'+s.id+'_i'+j]=j%5===i?'nok':'ok'));const values=Object.values(checks);return{id:-700-i,salvoEm:stamp,area:p.setor,resp:p.nome,data:date,turno:'Manhã',conformidade:Math.round(values.filter(x=>x==='ok').length/values.length*100),state:{checks,notas:{s1:'Organização dos itens de uso diário.'}}};});
+      const audits=people.slice(0,2).map((p,i)=>{const checks={};SS.forEach(s=>s.itens.forEach((item,j)=>checks['s'+s.id+'_i'+j]=j%5===i?'nok':'ok'));const values=Object.values(checks);return{id:-700-i,salvoEm:stamp,area:p.setor,resp:p.nome,data:date,turno:'Manhã',conformidade:Math.round(SS.reduce((total,s)=>total+Math.round(s.itens.filter((_,j)=>checks['s'+s.id+'_i'+j]==='ok').length/s.itens.length*100),0)/SS.length),state:{checks,notas:{s1:'Organização dos itens de uso diário.'}}};});
       salvarAuditorias(add(carregarAuditorias(),audits));
       agendamentos=add(agendamentos,[{id:-710,area:'Gestão de Pessoas',responsavel:people[2].nome,data:'2026-12-10',turno:'Tarde',status:'pendente'}]);refresh();
     },remove(){salvarAuditorias(drop(carregarAuditorias()));agendamentos=drop(agendamentos);refresh();}});

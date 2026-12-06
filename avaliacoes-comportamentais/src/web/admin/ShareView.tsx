@@ -24,7 +24,7 @@ export function ShareView({ name, job, expiresAt, link, message, subject }: { na
         <label htmlFor="share-link" className="label">Link exclusivo</label>
         <input id="share-link" readOnly className="input font-mono text-xs" value={link} onFocus={(e) => e.currentTarget.select()} />
       </div>
-      <div className="flex flex-wrap gap-2"><a className="btn btn-ghost" href={link} target="_blank" rel="noopener noreferrer">Abrir preenchimento</a>
+      <div className="flex flex-wrap gap-2"><a className="btn btn-ghost" href={link}>Abrir preenchimento</a>
         <button className="btn btn-primary" onClick={() => copy("link")}>{done === "link" ? <Check size={16} /> : <Copy size={16} />} Copiar link</button>
         <button className="btn btn-ghost" onClick={() => copy("msg")}>{done === "msg" ? <Check size={16} /> : <Copy size={16} />} Copiar mensagem</button>
         <a className="btn btn-ghost" href={wa} target="_blank" rel="noopener noreferrer"><MessageCircle size={16} /> WhatsApp</a>

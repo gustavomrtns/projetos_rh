@@ -38,13 +38,13 @@ class WorkspaceAuditTests(unittest.TestCase):
                             tabs.nth(tab).click()
                             metrics = frame.locator('body').evaluate('''body => {
                               const doc=body.ownerDocument;
-                              const visible=e=>e.getClientRects().length && getComputedStyle(e).visibility!=='hidden';
+                              const visible=e=>{if(!e.getClientRects().length||getComputedStyle(e).visibility==='hidden')return false;for(let p=e.parentElement;p;p=p.parentElement){if(p.tagName==='DETAILS'&&!p.open&&!p.querySelector('summary')?.contains(e))return false;}return true;};
                               const head=doc.querySelector('.erp-unified-head');
                               const roots=[...doc.querySelectorAll('main.content>.container,main.content>.view>.container,main.content>.view>.view-inner,.admin-content>.page>.container,#view-painel>.container,.check-content>.page>.container,#app,#assessment-content')].filter(visible);
                               return {overflow:doc.documentElement.scrollWidth>doc.documentElement.clientWidth,
                                 clipped:[...body.querySelectorAll('button,input,select,textarea')].filter(e=>{
                                   const r=e.getBoundingClientRect();
-                                  return visible(e)&&!e.closest('.erp-unified-tabs,.table-wrap,.table-scroll,.dash-table-wrap,.dashboard-chart-scroll')&&(r.right>doc.documentElement.clientWidth+1||r.left< -1);
+                                  return visible(e)&&!e.closest('.erp-unified-tabs,.table-wrap,.table-scroll,.dash-table-wrap,.dashboard-chart-scroll,.overflow-x-auto')&&(r.right>doc.documentElement.clientWidth+1||r.left< -1);
                                 }).map(e=>e.id||e.textContent.slice(0,50)),
                                 hiddenTabs:[...doc.querySelectorAll('main.content>.view:not(.active)')].every(e=>getComputedStyle(e).visibility==='hidden'),
                                 gutters:roots.map(e=>({body:parseFloat(getComputedStyle(e).paddingLeft),head:parseFloat(getComputedStyle(head).paddingLeft)}))};

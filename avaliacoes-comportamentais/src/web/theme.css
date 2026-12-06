@@ -89,3 +89,8 @@ h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 400; 
 #assessment-content .btn-primary{background:#c71717}
 #assessment-content .rise{animation:none}
 @media(max-width:760px){#assessment-content .grid-cols-2{grid-template-columns:minmax(0,1fr)}.assessment-workspace .erp-unified-tools{width:100%}#assessment-content .min-w-\[220px\]{min-width:0;width:100%}}
+
+.assessment-portfolio-link{font:500 12px/1.5 'Sora',sans-serif;color:#b91919;text-decoration:none;padding:9px 12px;border:1px solid #dedbd7;border-radius:9px}.erp-embedded .assessment-portfolio-link{display:none}
+.erp-embedded .assessment-participant>header{display:none}
+
+@media(max-width:760px){#assessment-content .grid-cols-2>.col-span-2{grid-column:1/-1}}

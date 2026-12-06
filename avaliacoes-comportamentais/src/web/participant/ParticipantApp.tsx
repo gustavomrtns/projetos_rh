@@ -54,7 +54,7 @@ export default function ParticipantApp() {
   const sessionLost = useCallback(() => { setNotice("Sua sessão expirou. Confirme seu e-mail para continuar de onde parou."); setStep("id"); }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-paper">
+    <div className="assessment-participant min-h-screen flex flex-col bg-paper">
       <GtHeader><Strap>{info?.org?.unit ?? "Gestão de Talentos"} ° Avaliação comportamental</Strap></GtHeader>
       <main className="flex-1 mx-auto w-full max-w-3xl px-4 py-6 sm:py-10">
         {!info ? <Spinner /> : info.state === "invalid" ? (

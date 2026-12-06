@@ -8,7 +8,7 @@ export default function AdminLayout(){
  return <MeProvider me={{admin:{name:'Equipe de Pessoas',email:'pessoas@example.invalid'},org:{name:'GT360°',unit:'Aquisição de Talentos'}}}>
   <div className="assessment-workspace">
    <section className="erp-unified-shell" aria-label="Navegação do módulo">
-    <div className="erp-unified-head"><div className="erp-unified-text"><div className="erp-unified-caption">GT360° / Aquisição de Talentos</div><h1 className="erp-unified-title">Avaliações Comportamentais</h1><p className="erp-unified-subtitle">Aplicações, acompanhamento, resultados e devolutivas.</p></div><div className="erp-unified-tools" /></div>
+    <div className="erp-unified-head"><div className="erp-unified-text"><div className="erp-unified-caption">GT360° / Aquisição de Talentos</div><h1 className="erp-unified-title">Avaliações Comportamentais</h1><p className="erp-unified-subtitle">Aplicações, acompanhamento, resultados e devolutivas.</p></div><div className="erp-unified-tools"><a className="assessment-portfolio-link" href="../../../#projetos">Voltar ao portfólio</a></div></div>
     <nav className="erp-unified-tabs" aria-label="Etapas e seções de Avaliações Comportamentais">{NAV.map(n=><NavLink key={n.to} to={n.to} end={n.end} className={({isActive})=>'erp-unified-tab'+(isActive?' active':'')}>{n.label}</NavLink>)}</nav>
    </section>
    <main id="conteudo" tabIndex={-1}><div id="assessment-content" key={version}><Suspense fallback={<p role="status">Abrindo seção…</p>}><Outlet /></Suspense></div></main>

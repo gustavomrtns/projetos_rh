@@ -21,6 +21,7 @@ export class AssessmentStore {
     const n=this.questions(app).length,answered=Object.keys(app.answers).length;
     return {...copy(app),status:['pendente','em_andamento'].includes(app.storedStatus)&&Date.parse(app.expiresAt)<Date.now()?'expirada':app.storedStatus,answeredCount:answered,totalCount:n,progress:n?Math.round(answered/n*100):0};
   }
+  rekey(a:App,id:string){const previous=a.id;a.id=id;this.events.forEach(e=>{if(e.entityId===previous)e.entityId=id;});}
   find(id:string){const a=this.apps.find(a=>a.id===id);if(!a)fail('Avaliação não encontrada.',404);return a!;}
   questions(app:App){return app.instruments.flatMap(i=>defs.find(d=>d.code===i.code)!.items.map(item=>({item,def:defs.find(d=>d.code===i.code)!}))).map(({item,def},index)=>({n:index+1,section:def.name,kind:def.itemKind,poles:item.poles??null,prompt:item.prompt??null,scale:def.scale.values,shared:def.scale.sharedDescriptors??null,labels:def.scale.labels??null,instrument:def.code,item:item.code}));}
   expiry(deadline:any){const hours:{[key:string]:number}={'24h':24,'48h':48,'72h':72,'7d':168};const value=deadline?.preset==='custom'?Date.parse(deadline.at):Date.now()+(hours[deadline?.preset]||this.settings.defaultDeadlineHours)*3600000;if(!Number.isFinite(value)||value<=Date.now())fail('Escolha um prazo futuro.');return new Date(value).toISOString();}
@@ -38,11 +39,11 @@ export class AssessmentStore {
   created(a:App){const link=this.base+'#/avaliacao/'+this.token(a);return{application:this.row(a),link,expiresAt:a.expiresAt,message:`Olá, ${a.participantName}! Acesse sua avaliação para ${a.job}: ${link}`};}
   publicApp(token:string){
     let p:any;try{if(token.length>10000)throw 0;p=decode(token);}catch{fail('Link inválido.',404,{state:'invalid'});}
-    if(p?.v!==1||!Array.isArray(p.codes)||!p.codes.length||p.codes.some((c:string)=>!defs.some(d=>d.code===c))||typeof p.id!=='string'||typeof p.nonce!=='string'||typeof p.name!=='string'||p.name.length>160||typeof p.email!=='string'||typeof p.job!=='string'||!Number.isFinite(Date.parse(p.expires)))fail('Link inválido.',404,{state:'invalid'});
+    if(p?.v!==1||!Array.isArray(p.codes)||!p.codes.length||p.codes.some((c:string)=>!defs.some(d=>d.code===c))||typeof p.id!=='string'||p.id.length>100||typeof p.nonce!=='string'||p.nonce.length>100||typeof p.name!=='string'||p.name.length>160||typeof p.email!=='string'||p.email.length>180||typeof p.job!=='string'||p.job.length>240||(p.unit!==null&&p.unit!==undefined&&(typeof p.unit!=='string'||p.unit.length>180))||!Number.isFinite(Date.parse(p.expires)))fail('Link inválido.',404,{state:'invalid'});
     let a=this.apps.find(x=>x.id===p.id);
     if(a&&a.nonce!==p.nonce)fail('Este link foi substituído.',410,{state:'revoked'});
     if(!a){
-      const made=this.create({fullName:p.name,email:p.email,job:p.job,unit:p.unit,deadline:{preset:'7d'},instruments:p.codes});a=this.find(made.application.id);a.id=p.id;a.nonce=p.nonce;a.expiresAt=p.expires;
+      const made=this.create({fullName:p.name,email:p.email,job:p.job,unit:p.unit,deadline:{preset:'7d'},instruments:p.codes});a=this.find(made.application.id);this.rekey(a,p.id);a.nonce=p.nonce;a.expiresAt=p.expires;
     }
     return a;
   }
@@ -57,12 +58,12 @@ export class AssessmentStore {
     return{application:this.row(a),instruments:a.instruments.map(i=>{const def=defs.find(d=>d.code===i.code)!;const answers=Object.fromEntries(qs.filter(q=>q.instrument===i.code).map(q=>[q.item,a.answers[q.n]]));return{code:def.code,name:def.name,shortName:def.shortName,version:def.version,source:def.source,contentLabels:def.contentLabels??null,scale:def.scale,threshold:def.scoring.threshold,intensityLabels:def.scoring.intensityLabels??null,intensityNoun:def.scoring.intensityNoun??null,scores:scoreInstrument(def,answers),content:def.content};})};
   }
   receipt(a:App){return this.base+'#/admin/receber/'+encode({v:1,token:this.token(a),answers:a.answers});}
-  importReceipt(encoded:string){let r:any;try{if(encoded.length>40000)throw 0;r=decode(encoded);}catch{fail('Retorno inválido.');}if(r?.v!==1||typeof r.token!=='string'||!r.answers||typeof r.answers!=='object')fail('Retorno inválido.');const a=this.publicApp(r.token),qs=this.questions(a);const next:Record<number,number>={};for(const q of qs){const value=r.answers[q.n];if(!isValidValue(defs.find(d=>d.code===q.instrument)!,value))fail('O retorno contém respostas inválidas.');next[q.n]=value;}a.answers=next;this.finish(a);return a.id;}
+  importReceipt(encoded:string){let r:any;try{if(encoded.length>40000)throw 0;r=decode(encoded);}catch{fail('Retorno inválido.');}if(r?.v!==1||typeof r.token!=='string'||!r.answers||typeof r.answers!=='object')fail('Retorno inválido.');const a=this.publicApp(r.token),qs=this.questions(a);const next:Record<number,number>={};for(const q of qs){const value=r.answers[q.n];if(!isValidValue(defs.find(d=>d.code===q.instrument)!,value))fail('O retorno contém respostas inválidas.');next[q.n]=value;}if(a.storedStatus==='concluida'){if(JSON.stringify(a.answers)!==JSON.stringify(next))fail('Esta avaliação já foi concluída.',409);return a.id;}a.answers=next;this.finish(a);return a.id;}
   list(p:URLSearchParams){return this.apps.map(a=>this.row(a)).filter(a=>!!a.archivedAt===(p.get('archived')==='1')).filter(a=>!p.get('q')||[a.participantName,a.participantEmail,a.registration,a.job].join(' ').toLocaleLowerCase().includes(p.get('q')!.toLocaleLowerCase())).filter(a=>!p.get('job')||a.job===p.get('job')).filter(a=>!p.get('unit')||a.unit===p.get('unit')).filter(a=>!p.get('status')||a.status===p.get('status')).filter(a=>!p.get('from')||a.createdAt.slice(0,10)>=p.get('from')!).filter(a=>!p.get('to')||a.createdAt.slice(0,10)<=p.get('to')!);}
   insertSamples(){
     ['Ana Ribeiro','Bruno Almeida','Camila Rocha'].forEach((name,i)=>{
       if(this.apps.some(a=>a.id==='gt-sample-assessment-'+i))return;
-      const r=this.create({fullName:name,email:['ana','bruno','camila'][i]+'.teste@example.invalid',job:['Analista de Comunicação','Analista de Tecnologia','Analista de Gestão de Pessoas'][i],unit:'UNIDADE '+(i+1),deadline:{preset:'7d'},instruments:['disc','sabotadores']});const a=this.find(r.application.id);a.id='gt-sample-assessment-'+i;a._gtTestData='avaliacoes-comportamentais';
+      const r=this.create({fullName:name,email:['ana','bruno','camila'][i]+'.teste@example.invalid',job:['Analista de Comunicação','Analista de Tecnologia','Analista de Gestão de Pessoas'][i],unit:'UNIDADE '+(i+1),deadline:{preset:'7d'},instruments:['disc','sabotadores']});const a=this.find(r.application.id);this.rekey(a,'gt-sample-assessment-'+i);a._gtTestData='avaliacoes-comportamentais';
       if(i<2){a.verified=true;a.startedAt=iso();a.storedStatus='em_andamento';this.questions(a).forEach(q=>{if(i===0||q.n<=8)a.answers[q.n]=q.scale[(q.n+i)%q.scale.length];});if(i===0)this.finish(a);}
     });
   }
